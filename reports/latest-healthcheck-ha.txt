@@ -1,4 +1,4 @@
-OMV Health Check — OMV-HA — 2026-11-28 16:24:17 EET
+OMV Health Check — OMV-HA — 2026-11-29 16:26:19 EET
 
 === OMV engine daemon ===
   [PASS] OpenMediaVault not installed on this host — skipping OMV checks
@@ -7,47 +7,45 @@ OMV Health Check — OMV-HA — 2026-11-28 16:24:17 EET
   [PASS] no failed units
 
 === Journal errors (this boot) ===
-  [WARN] 16 error-level journal entries (showing last 10)
-      Nov 26 10:47:17 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
-      Nov 26 10:47:18 OMV-HA blkmapd[540]: open pipe file /run/rpc_pipefs/nfs/blocklayout failed: No such file or directory
-      Nov 26 10:47:30 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
-      Nov 26 10:50:27 OMV-HA systemd[1]: Failed to start cloudflared.service - cloudflared.
-      Nov 26 17:33:30 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
-      Nov 27 00:20:52 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
-      Nov 27 20:21:21 OMV-HA dovecot[1156]: auth(tbaltzakis@cloudless.gr): Error: userdb: client doesn't have lookup permissions for this user: userdb uid (5000) doesn't match peer uid (1000) (to bypass this check, set: service auth { unix_listener /run/dovecot/auth-userdb { mode=0777 } })
-      Nov 28 05:46:44 OMV-HA systemd-udevd[339]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 GOTO="alsa_restore_std" has no matching label, ignoring.
-      Nov 28 05:46:44 OMV-HA systemd-udevd[339]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.
-      Nov 28 10:45:55 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+  [WARN] 13 error-level journal entries (showing last 10)
+      Nov 28 19:22:42 OMV-HA kernel: [vc_sm_connected_init]: failed to initialize shared memory service
+      Nov 28 19:22:42 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      Nov 28 19:22:42 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      Nov 28 19:22:42 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      Nov 28 19:22:43 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Nov 28 19:22:44 OMV-HA blkmapd[540]: open pipe file /run/rpc_pipefs/nfs/blocklayout failed: No such file or directory
+      Nov 28 19:22:56 OMV-HA wpa_supplicant[706]: nl80211: kernel reports: Registration to specific type not supported
+      Nov 28 19:26:05 OMV-HA systemd[1]: Failed to start cloudflared.service - cloudflared.
+      Nov 28 19:26:12 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Nov 29 02:06:00 OMV-HA sshd-session[54579]: error: kex_exchange_identification: read: Connection reset by peer
 
 === Kernel messages (errors and worse) ===
-  [WARN] 9 kernel error message(s)
-      [   15.931145] vc_sm_cma_vchi_init: failed to open VCHI service (-22)
-      [   15.931171] [vc_sm_connected_init]: failed to initialize shared memory service
-      [   16.078881] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
-      [   16.090816] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
-      [   16.148746] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
-      [   29.534781] hwmon hwmon1: Undervoltage detected!
-      [24280.133058] hwmon hwmon1: Undervoltage detected!
-      [48722.251845] hwmon hwmon1: Undervoltage detected!
-      [172626.263038] hwmon hwmon1: Undervoltage detected!
+  [WARN] 7 kernel error message(s)
+      [   14.045827] vc_sm_cma_vchi_init: failed to open VCHI service (-22)
+      [   14.045854] [vc_sm_connected_init]: failed to initialize shared memory service
+      [   14.201880] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      [   14.249229] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      [   14.276525] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      [   15.777844] hwmon hwmon1: Undervoltage detected!
+      [  118.593891] hwmon hwmon1: Undervoltage detected!
 
 === Disk usage ===
   [PASS] / is 57% full
   [PASS] /boot/firmware is 14% full
 
 === Memory ===
-  [PASS] 35% memory available (335MB / 954MB)
+  [PASS] 34% memory available (330MB / 954MB)
 
 === Load average ===
-  [PASS] 5-min load 0.25 (4 cores)
+  [PASS] 5-min load 0.40 (4 cores)
 
 === Power ===
-  [WARN] under-voltage has occurred since boot (get_throttled=0x70000)
-  [WARN] throttling has occurred since boot (get_throttled=0x70000)
+  [WARN] under-voltage has occurred since boot (get_throttled=0x50000)
+  [WARN] throttling has occurred since boot (get_throttled=0x50000)
 
 === APT repositories ===
   [PASS] apt update is clean
-  [PASS] all packages up to date
+  [WARN] 7 package(s) upgradable
 
 === Logrotate ===
   [PASS] logrotate configuration is valid
@@ -59,4 +57,4 @@ OMV Health Check — OMV-HA — 2026-11-28 16:24:17 EET
   [WARN] smartctl not installed — skipping SMART checks
 
 === Summary ===
-  10 passed, 5 warnings, 0 failures
+  9 passed, 6 warnings, 0 failures
