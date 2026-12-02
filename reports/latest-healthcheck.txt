@@ -1,4 +1,4 @@
-OMV Health Check — omv — 2026-11-30 18:59:41 EET
+OMV Health Check — omv — 2026-12-02 01:55:54 EET
 
 === OMV engine daemon ===
   [PASS] openmediavault-engined is running
@@ -7,17 +7,17 @@ OMV Health Check — omv — 2026-11-30 18:59:41 EET
   [PASS] no failed units
 
 === Journal errors (this boot) ===
-  [WARN] 4199 error-level journal entries (showing last 10)
-      Nov 30 18:17:06 omv sshd-session[8546]: error: bind [::]:12436: Address already in use
-      Nov 30 18:17:06 omv sshd-session[8546]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12436
-      Nov 30 18:17:21 omv sshd-session[9151]: error: bind [::]:12436: Address already in use
-      Nov 30 18:17:21 omv sshd-session[9151]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12436
-      Nov 30 18:17:36 omv sshd-session[9454]: error: bind [::]:12436: Address already in use
-      Nov 30 18:17:36 omv sshd-session[9454]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12436
-      Nov 30 18:17:52 omv sshd-session[9855]: error: bind [::]:12436: Address already in use
-      Nov 30 18:17:52 omv sshd-session[9855]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12436
-      Nov 30 18:18:12 omv sshd-session[11088]: error: bind [::]:12436: Address already in use
-      Nov 30 18:18:12 omv sshd-session[11088]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12436
+  [WARN] 771 error-level journal entries (showing last 10)
+      Dec 02 01:38:11 omv sshd-session[46732]: error: bind [::]:11434: Address already in use
+      Dec 02 01:38:11 omv sshd-session[46732]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 11434
+      Dec 02 01:38:16 omv sshd-session[46777]: error: bind [::]:12436: Address already in use
+      Dec 02 01:38:16 omv sshd-session[46777]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12436
+      Dec 02 01:38:20 omv sshd-session[46903]: error: bind [::]:12435: Address already in use
+      Dec 02 01:38:20 omv sshd-session[46903]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12435
+      Dec 02 01:38:20 omv sshd-session[46903]: error: bind [::]:11434: Address already in use
+      Dec 02 01:38:20 omv sshd-session[46903]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 11434
+      Dec 02 01:38:31 omv sshd-session[47122]: error: bind [::]:12436: Address already in use
+      Dec 02 01:38:31 omv sshd-session[47122]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12436
 
 === Kernel messages (errors and worse) ===
   [PASS] no kernel error messages
@@ -26,20 +26,20 @@ OMV Health Check — omv — 2026-11-30 18:59:41 EET
   [PASS] / is 33% full
   [PASS] /boot/firmware is 15% full
   [PASS] /srv/dev-disk-by-uuid-a9a5a108-8095-4b7b-8011-716889995cd7 is 54% full
-  [PASS] /srv/dev-disk-by-uuid-fa6231ab-eae7-40ea-a4b6-400f767a89d7 is 61% full
+  [PASS] /srv/dev-disk-by-uuid-fa6231ab-eae7-40ea-a4b6-400f767a89d7 is 60% full
 
 === Memory ===
-  [WARN] 11% memory available (906MB / 7954MB)
+  [WARN] 11% memory available (946MB / 7954MB)
 
 === Load average ===
-  [PASS] 5-min load 2.15 (4 cores)
+  [WARN] 5-min load 4.20 (>= 4 cores)
 
 === Power ===
   [PASS] no undervoltage or throttling
 
 === APT repositories ===
   [PASS] apt update is clean
-  [WARN] 2 package(s) upgradable
+  [WARN] 18 package(s) upgradable
 
 === Logrotate ===
   [PASS] logrotate configuration is valid
@@ -51,4 +51,4 @@ OMV Health Check — omv — 2026-11-30 18:59:41 EET
   [WARN] smartctl not installed — skipping SMART checks
 
 === Summary ===
-  12 passed, 4 warnings, 0 failures
+  11 passed, 5 warnings, 0 failures
