@@ -1,0 +1,54 @@
+OMV Health Check — omv — 2026-12-03 07:06:46 EET
+
+=== OMV engine daemon ===
+  [PASS] openmediavault-engined is running
+
+=== Failed systemd units ===
+  [PASS] no failed units
+
+=== Journal errors (this boot) ===
+  [WARN] 2500 error-level journal entries (showing last 10)
+      Dec 03 05:14:57 omv sshd-session[47014]: error: bind [::]:12435: Address already in use
+      Dec 03 05:14:57 omv sshd-session[47014]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12435
+      Dec 03 05:14:57 omv sshd-session[47014]: error: bind [::]:11434: Address already in use
+      Dec 03 05:14:57 omv sshd-session[47014]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 11434
+      Dec 03 05:14:59 omv sshd-session[47030]: error: bind [::]:12436: Address already in use
+      Dec 03 05:14:59 omv sshd-session[47030]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12436
+      Dec 03 06:03:06 omv monit[1250]: 'omv' loadavg (1min) of 28.5 matches resource limit [loadavg (1min) > 24.0]
+      Dec 03 06:03:36 omv monit[1250]: 'omv' loadavg (1min) of 27.3 matches resource limit [loadavg (1min) > 24.0]
+      Dec 03 07:03:24 omv monit[1250]: 'omv' loadavg (1min) of 30.9 matches resource limit [loadavg (1min) > 24.0]
+      Dec 03 07:04:00 omv monit[1250]: 'omv' loadavg (1min) of 30.6 matches resource limit [loadavg (1min) > 24.0]
+
+=== Kernel messages (errors and worse) ===
+  [PASS] no kernel error messages
+
+=== Disk usage ===
+  [PASS] / is 33% full
+  [PASS] /boot/firmware is 15% full
+  [PASS] /srv/dev-disk-by-uuid-a9a5a108-8095-4b7b-8011-716889995cd7 is 54% full
+  [PASS] /srv/dev-disk-by-uuid-fa6231ab-eae7-40ea-a4b6-400f767a89d7 is 61% full
+
+=== Memory ===
+  [WARN] 10% memory available (842MB / 7954MB)
+
+=== Load average ===
+  [FAIL] 5-min load 14.68 (>= 2x 4 cores)
+
+=== Power ===
+  [PASS] no undervoltage or throttling
+
+=== APT repositories ===
+  [PASS] apt update is clean
+  [WARN] 16 package(s) upgradable
+
+=== Logrotate ===
+  [PASS] logrotate configuration is valid
+
+=== Time synchronisation ===
+  [PASS] system clock is NTP-synchronised
+
+=== SMART disk health ===
+  [WARN] smartctl not installed — skipping SMART checks
+
+=== Summary ===
+  11 passed, 4 warnings, 1 failures
