@@ -1,4 +1,4 @@
-OMV Health Check — OMV-HA — 2026-12-03 07:15:33 EET
+OMV Health Check — OMV-HA — 2026-12-04 08:14:37 EET
 
 === OMV engine daemon ===
   [PASS] OpenMediaVault not installed on this host — skipping OMV checks
@@ -7,37 +7,40 @@ OMV Health Check — OMV-HA — 2026-12-03 07:15:33 EET
   [PASS] no failed units
 
 === Journal errors (this boot) ===
-  [WARN] 11 error-level journal entries (showing last 10)
-      Dec 03 02:05:50 OMV-HA systemd-udevd[336]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.
-      Dec 03 02:05:52 OMV-HA kernel: vc_sm_cma_vchi_init: failed to open VCHI service (-22)
-      Dec 03 02:05:52 OMV-HA kernel: [vc_sm_connected_init]: failed to initialize shared memory service
-      Dec 03 02:05:52 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
-      Dec 03 02:05:52 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
-      Dec 03 02:05:52 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
-      Dec 03 02:05:53 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
-      Dec 03 02:05:54 OMV-HA blkmapd[538]: open pipe file /run/rpc_pipefs/nfs/blocklayout failed: No such file or directory
-      Dec 03 02:06:06 OMV-HA wpa_supplicant[705]: nl80211: kernel reports: Registration to specific type not supported
-      Dec 03 03:01:44 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+  [WARN] 24 error-level journal entries (showing last 10)
+      Dec 03 15:02:55 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 03 17:16:00 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 03 17:18:01 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 03 19:38:56 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 04 05:05:52 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 04 05:17:58 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 04 05:26:04 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 04 05:30:05 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 04 05:46:13 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 04 07:37:08 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
 
 === Kernel messages (errors and worse) ===
-  [WARN] 7 kernel error message(s)
-      [   13.707989] vc_sm_cma_vchi_init: failed to open VCHI service (-22)
-      [   13.708008] [vc_sm_connected_init]: failed to initialize shared memory service
-      [   13.763396] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
-      [   13.786575] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
-      [   13.806257] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
-      [   15.326225] hwmon hwmon1: Undervoltage detected!
-      [ 3345.770489] hwmon hwmon1: Undervoltage detected!
+  [WARN] 18 kernel error message(s)
+      [  926.977594] hwmon hwmon1: Undervoltage detected!
+      [ 8912.431373] hwmon hwmon1: Undervoltage detected!
+      [ 9033.392898] hwmon hwmon1: Undervoltage detected!
+      [17488.523686] hwmon hwmon1: Undervoltage detected!
+      [51504.711787] hwmon hwmon1: Undervoltage detected!
+      [52230.478471] hwmon hwmon1: Undervoltage detected!
+      [52716.333217] hwmon hwmon1: Undervoltage detected!
+      [52958.255178] hwmon hwmon1: Undervoltage detected!
+      [53925.937860] hwmon hwmon1: Undervoltage detected!
+      [60580.799512] hwmon hwmon1: Undervoltage detected!
 
 === Disk usage ===
   [PASS] / is 58% full
   [PASS] /boot/firmware is 14% full
 
 === Memory ===
-  [PASS] 44% memory available (421MB / 954MB)
+  [PASS] 37% memory available (353MB / 954MB)
 
 === Load average ===
-  [PASS] 5-min load 0.27 (4 cores)
+  [PASS] 5-min load 0.15 (4 cores)
 
 === Power ===
   [WARN] under-voltage has occurred since boot (get_throttled=0x50000)
@@ -45,7 +48,7 @@ OMV Health Check — OMV-HA — 2026-12-03 07:15:33 EET
 
 === APT repositories ===
   [PASS] apt update is clean
-  [WARN] 17 package(s) upgradable
+  [WARN] 6 package(s) upgradable
 
 === Logrotate ===
   [PASS] logrotate configuration is valid
