@@ -60,7 +60,9 @@ To trigger a workflow, update `triggered_at` in the JSON file and push to main:
 
 ## Architecture
 
-- **`cloudless.gr` on the Pi k3s cluster**: served via Cloudflare Tunnel (`cloudflared`) → Traefik :18443.
+- **`cloudless.gr` on the Pi k3s cluster**: served via Cloudflare Tunnel (`cloudflared`) →
+  k3s NodePorts directly (e.g. `192.168.1.128:30300`); Traefik on 80/443 is not in the
+  tunnel path (the old 18080/18443 Traefik override was retired 2026-12-06).
   Public TLS is handled by Cloudflare Universal SSL automatically; the origin leg uses
   `noTLSVerify: true`, so Traefik's default self-signed cert is fine and **cert-manager is
   not required**. No port forwarding, no Route 53 DNS-based failover, no direct WAN IP

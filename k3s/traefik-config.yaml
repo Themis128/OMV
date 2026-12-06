@@ -1,17 +1,31 @@
-# Reference copy of the Traefik HelmChartConfig that install.sh writes into
-# the k3s auto-apply manifests dir.  Kept in the repo so changes can be
-# reviewed and version-controlled.
+# Reference copy of the Traefik HelmChartConfig in the k3s auto-apply
+# manifests dir ($data-dir/server/manifests/traefik-config.yaml).
+# Kept in the repo so changes can be reviewed and version-controlled.
+#
+# 2026-12-06: removed the ports 18080/18443 override — Traefik now serves
+# 80/443 directly (pihole-FTL no longer holds 443; cloudflared reaches
+# workloads via NodePorts, not Traefik). Added resource limits after the
+# Pi5 memory-starvation CrashLoopBackOff incident; values must match the
+# live manifest file or the deploy controller will revert them on restart.
 apiVersion: helm.cattle.io/v1
 kind: HelmChartConfig
 metadata:
   name: traefik
   namespace: kube-system
 spec:
-  valuesContent: |-
-    ports:
-      web:
-        port: 18080
-        exposedPort: 18080
-      websecure:
-        port: 18443
-        exposedPort: 18443
+  failurePolicy: reinstall
+  valuesContent: |
+    metrics:
+      prometheus:
+        enabled: true
+        addEntryPointsLabels: true
+        addServicesLabels: true
+        addRoutersLabels: true
+        buckets: "0.1,0.3,1.2,5.0"
+    resources:
+      requests:
+        cpu: 50m
+        memory: 96Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi

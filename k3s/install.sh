@@ -7,8 +7,9 @@
 # Outcome:
 #   - k3s server (single-node, embedded etcd, channel: stable)
 #   - data-dir on sda1 (so heavy IO stays off the SD card)
-#   - default Traefik ingress, but bound to host ports 18080/18443
-#     (because OMV nginx owns 80+8080 and pihole-FTL owns 443)
+#   - default Traefik ingress on 80/443 (the 18080/18443 override was
+#     retired 2026-12-06 — pihole-FTL no longer holds 443 and cloudflared
+#     reaches workloads via NodePorts; see k3s/traefik-config.yaml)
 #   - kubeconfig copied to ~tbaltzakis/.kube/config (mode 600)
 #
 # After installing, write the cluster config (etcd S3 credentials etc.):
@@ -42,7 +43,7 @@ echo "[install] waiting for node Ready"
 KUBECONFIG=/etc/rancher/k3s/k3s.yaml \
   kubectl wait --for=condition=Ready node --all --timeout=180s
 
-echo "[install] applying Traefik port override (18080/18443)"
+echo "[install] applying Traefik HelmChartConfig (metrics + resource limits)"
 install -d -m 0755 "${DATA_DIR}/server/manifests"
 cat > "${DATA_DIR}/server/manifests/traefik-config.yaml" <<'YAML'
 apiVersion: helm.cattle.io/v1
@@ -51,14 +52,22 @@ metadata:
   name: traefik
   namespace: kube-system
 spec:
-  valuesContent: |-
-    ports:
-      web:
-        port: 18080
-        exposedPort: 18080
-      websecure:
-        port: 18443
-        exposedPort: 18443
+  failurePolicy: reinstall
+  valuesContent: |
+    metrics:
+      prometheus:
+        enabled: true
+        addEntryPointsLabels: true
+        addServicesLabels: true
+        addRoutersLabels: true
+        buckets: "0.1,0.3,1.2,5.0"
+    resources:
+      requests:
+        cpu: 50m
+        memory: 96Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
 YAML
 
 echo "[install] copying kubeconfig to ${TARGET_HOME}/.kube/config"
