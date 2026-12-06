@@ -1,0 +1,73 @@
+# memory-relief.yaml — canonical memory-starvation mitigations for the single-node Pi5 (8GB) cluster.
+# Provenance/DR record: these settings were applied LIVE to the cluster on 2026-12-06
+# during the chronic memory-starvation incident (load avg 38+, <200MB avail, apiserver
+# brownouts). They are operator/CR-level settings, not plain manifests — this file is
+# the authoritative reference; re-apply with the commands in docs/memory-relief-runbook.md
+# after any rebuild or helm upgrade.
+#
+# Background: prometheus TSDB growth, uncapped mariadb innodb buffer pool, and hourly
+# xtrabackup IO storms jointly starved the box. After capping, prometheus RSS dropped
+# 550MB -> ~177MB on restart.
+
+# --- 1. Prometheus retention + memory cap (kube-prometheus-stack release "kube-prom") ---
+# Applied on the Prometheus CR (monitoring/kube-prom-kube-prometheus-prometheus):
+#   spec.retention: 3d            (was default 10d)
+#   spec.retentionSize: 2GB
+#   spec.scrapeInterval: 60s      (was 30s — halves TSDB ingest)
+#   spec.resources: limits.memory 640Mi / requests.memory 300Mi
+# Live-patch command (idempotent):
+#   kubectl patch prometheus -n monitoring kube-prom-kube-prometheus-prometheus --type merge -p '{
+#     "spec":{"retention":"3d","retentionSize":"2GB","scrapeInterval":"60s",
+#       "resources":{"limits":{"memory":"640Mi"},"requests":{"memory":"300Mi"}}}}'
+# NOTE: a helm upgrade of kube-prometheus-stack without equivalent values reverts this —
+# the helm values equivalent belongs in whoever owns the kube-prom release.
+apiVersion: monitoring.coreos.com/v1
+kind: Prometheus
+metadata:
+  name: kube-prom-kube-prometheus-prometheus
+  namespace: monitoring
+spec:
+  retention: 3d
+  retentionSize: 2GB
+  scrapeInterval: 60s
+  resources:
+    limits:
+      memory: 640Mi
+    requests:
+      memory: 300Mi
+
+---
+# --- 2. espocrm-mariadb memory bound (namespace espocrm) ---
+# Live state 2026-12-06: limits.memory 512Mi / requests.memory 256Mi — already applied.
+# innodb_buffer_pool_size should stay <=128M inside that envelope.
+# (The espocrm namespace is helm-rendered and its full manifests are NOT yet in this
+# repo — see docs/memory-relief-runbook.md for the gap note.)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: espocrm-mariadb
+  namespace: espocrm
+spec:
+  template:
+    spec:
+      containers:
+        - name: mariadb
+          resources:
+            limits:
+              memory: 512Mi
+            requests:
+              memory: 256Mi
+
+---
+# --- 3. xtrabackup backup frequency (namespace espocrm) ---
+# Hourly full xbstream backups were an IO-storm trigger on the Pi. Live schedule
+# already patched to every 6h:
+#   kubectl patch cronjob -n espocrm mariadb-xbstream-backup --type json \
+#     -p '[{"op":"replace","path":"/spec/schedule","value":"45 */6 * * *"}]'
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: mariadb-xbstream-backup
+  namespace: espocrm
+spec:
+  schedule: "45 */6 * * *"
