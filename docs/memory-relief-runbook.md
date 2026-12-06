@@ -54,11 +54,17 @@ env, omv, n8n-sandbox, novnc, …). ~1.1Gi total (server+worker+pg+redis).
   box — the old probes could never survive it. Re-apply after any helm
   upgrade of the authentik release.
 
-## AppFlowy (namespace appflowy) — ~570Mi, owner decision pending
+## AppFlowy (namespace appflowy) — scaled to 0 on 2026-12-06
 
-Publicly exposed (`appflowy.cloudless.gr` → NodePort 30810) but DB shows
-**1 user / 1 workspace**. If unused: `kubectl scale` all appflowy deploys
-to 0 reclaims ~570Mi instantly (reversible). Not touched — owner's call.
+Exposed (`appflowy.cloudless.gr` → NodePort 30810) but stale ~6 weeks:
+single user `tbaltzakis@cloudless.gr`, last `updated_at` 2026-10-29.
+All appflowy deployments scaled to 0 — reclaims ~570Mi; appflowy.cloudless.gr
+now 502s. PVCs/data retained. To revive:
+```bash
+for d in admin-frontend appflowy-cloud appflowy-web appflowy-worker gotrue minio nginx postgres redis; do
+  kubectl -n appflowy scale deploy/$d --replicas=1
+done
+```
 
 ## Zombie-process signature (2026-12-06)
 
