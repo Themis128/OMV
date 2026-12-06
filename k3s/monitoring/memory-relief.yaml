@@ -71,3 +71,49 @@ metadata:
   namespace: espocrm
 spec:
   schedule: "45 */6 * * *"
+
+---
+# --- 4. Loki Service selector/targetPort repair (namespace monitoring) ---
+# Live state 2026-12-06: the `loki` Service carried a stale helm-era selector
+# (app.kubernetes.io/component=single-binary,instance=loki,name=loki) plus
+# targetPort "http-metrics" — the repo-managed Deployment only labels pods
+# `app: loki` with ports `http`/`grpc`. Endpoints stayed EMPTY, so promtail
+# retried pushes forever (connection refused) and log ingestion silently died.
+# Repaired live (idempotent):
+#   kubectl patch svc -n monitoring loki --type json -p '[
+#     {"op":"replace","path":"/spec/selector","value":{"app":"loki"}},
+#     {"op":"replace","path":"/spec/ports/0/targetPort","value":"http"}]'
+# NOTE: a merge patch on spec.selector ADDS keys (AND semantics) — it does not
+# replace. Always use --type json replace for selectors. The live svc remains
+# NodePort 3100:30100 while k3s/monitoring/loki.yaml declares ClusterIP —
+# intentional drift (NodePort kept for external consumers); endpoints now feed
+# from the `app: loki` pod.
+apiVersion: v1
+kind: Service
+metadata:
+  name: loki
+  namespace: monitoring
+spec:
+  selector:
+    app: loki
+  ports:
+    - name: http-metrics
+      port: 3100
+      targetPort: http
+    - name: grpc
+      port: 9095
+      targetPort: grpc
+
+---
+# --- 5. Duplicate-crashloop scaling (namespace monitoring) ---
+# Live state 2026-12-06: two redundant workloads were crashlooping/churning on
+# the starved box (~110Mi + constant restart IO/CPU):
+#   - deploy/grafana      — orphan standalone Grafana, ClusterIP-only, nothing
+#                           routes to it (grafana.cloudless.gr → NodePort 30850
+#                           = kube-prom-grafana, the helm release). Scaled to 0.
+#     kubectl scale deploy/grafana -n monitoring --replicas=0
+#   - deploy/promtail     — duplicate of the promtail DaemonSet (which owns the
+#                           node's log shipping). Scaled to 0.
+#     kubectl scale deploy/promtail -n monitoring --replicas=0
+# Both are reversible; scale back to 1 if ever needed. Do NOT delete — the
+# DaemonSet and kube-prom-grafana are the canonical log/metrics surfaces.

@@ -29,6 +29,23 @@ churn, not failure. Judge recovery by `free -m` avail climbing, not by load alon
 2. **espocrm-mariadb bounded** — memory limit 512Mi / request 256Mi (already live).
    Keep `innodb_buffer_pool_size` <= 128M inside that envelope.
 3. **mariadb-xbstream-backup** — hourly → `45 */6 * * *` (already live).
+4. **Loki Service repair (2026-12-06 eve)** — stale helm-era selector +
+   `targetPort: http-metrics` left endpoints EMPTY; promtail pushed into a void
+   (connection refused, silent log loss). Patched selector→`app: loki` and
+   targetPort→`http` (JSON replace — merge patch only ADDS selector keys).
+   Log pipeline verified: `/ready` ok, promtail errors stopped.
+5. **Duplicate workloads scaled to 0 (2026-12-06 eve)** — `deploy/grafana`
+   (orphan; public Grafana is kube-prom-grafana on NodePort 30850) and
+   `deploy/promtail` (DaemonSet already ships logs). Reversible.
+
+## Zombie-process signature (2026-12-06)
+
+`espocrm-mariadb` accumulated **91 zombie children** during the starvation
+window — wedged `mariadbd` stops reaping. Symptom check:
+`ps -eo stat,comm | awk '$1 ~ /Z/' | wc -l`. Fix: delete the mariadb pod
+(`kubectl -n espocrm delete pod -l app=espocrm-mariadb`); fresh pod reaps
+cleanly. Also delete stuck `mariadb-xbstream-backup-*` pods (Error/Unknown)
+after the window — CronJob is `concurrencyPolicy: Forbid` so no overlap risk.
 
 ## Standing contributors to watch
 
@@ -37,7 +54,8 @@ churn, not failure. Judge recovery by `free -m` avail climbing, not by load alon
   (tx 296MB / rx 154MB) through omv in ~6h. This is real phone traffic encryption cost.
   Reassess if the phone's exit-node usage grows; CPU is not the binding constraint
   (memory is), but on a 4-core Pi it is not free either.
-- **minio ~234MB / grafana / loki ~220MB** — evaluate footprint if pressure persists.
+- **minio ~234MB / loki ~41MB** — evaluate footprint if pressure persists.
+  (standalone `grafana` deploy was zeroed 2026-12-06; kube-prom-grafana remains.)
 - Ad-hoc `du -sh` sweeps over the data disk churn IO for tens of minutes — avoid
   scheduling them during backup windows.
 
