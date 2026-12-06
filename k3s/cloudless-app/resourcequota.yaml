@@ -1,6 +1,10 @@
 # ResourceQuota for the cloudless namespace — reconciled to LIVE spec
 # 2026-11-11. Sized for the single-replica hostPath standalone deployment
 # (deploy-pi pipeline), not the retired 2-replica ECR design.
+# Raised to 3 pod-equivalents 2026-12-07: deployment strategy is
+# maxUnavailable=0 + maxSurge=1, so a rollout needs old(Terminating, still
+# counted by quota) + surge pod headroom. At 2x768Mi the surge pod was
+# FailedCreate-blocked ~40s → zero serving pods → public timeout.
 apiVersion: v1
 kind: ResourceQuota
 metadata:
@@ -9,5 +13,5 @@ metadata:
 spec:
   hard:
     pods: "3"
-    requests.memory: 512Mi
-    limits.memory: 1536Mi
+    requests.memory: 768Mi
+    limits.memory: 2304Mi
