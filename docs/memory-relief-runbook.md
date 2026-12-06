@@ -54,17 +54,24 @@ env, omv, n8n-sandbox, novnc, …). ~1.1Gi total (server+worker+pg+redis).
   box — the old probes could never survive it. Re-apply after any helm
   upgrade of the authentik release.
 
-## AppFlowy (namespace appflowy) — scaled to 0 on 2026-12-06
+## AppFlowy (namespace appflowy) — PRODUCTION LOAD-BEARING, do NOT scale to 0
 
-Exposed (`appflowy.cloudless.gr` → NodePort 30810) but stale ~6 weeks:
-single user `tbaltzakis@cloudless.gr`, last `updated_at` 2026-10-29.
-All appflowy deployments scaled to 0 — reclaims ~570Mi; appflowy.cloudless.gr
-now 502s. PVCs/data retained. To revive:
-```bash
-for d in admin-frontend appflowy-cloud appflowy-web appflowy-worker gotrue minio nginx postgres redis; do
-  kubectl -n appflowy scale deploy/$d --replicas=1
-done
-```
+**2026-12-07 correction** — the 2026-12-06 scale-to-0 (documented here as a
+~570Mi memory win) was a mistake: AppFlowy is the **contact-form/editorial
+backend for production cloudless.gr** (`cloudless-app` calls
+`nginx.appflowy.svc.cluster.local`; `listSubmissions` reads `[Contact]`
+workspace rows — see serena memory `omv-tailscale-podroute-incident-2026-12`).
+Scaling it to 0 502s the public contact pipeline, not just the stale UI.
+The "single user, stale 6 weeks" observation measured the wrong thing —
+the UI is idle but the API path is production.
+
+Current correct state: all deployments at 1 replica **including redis** —
+`appflowy-cloud` carries `APPFLOWY_REDIS_URI=redis://redis:6379` and its logs
+show the redis awareness subscriber in use; redis:7-alpine costs ~10Mi, far
+less than the breakage its absence causes.
+
+If memory headroom is genuinely needed, the correct lever is per-deployment
+resource right-sizing (caps/requests), never scale-to-0 of this namespace.
 
 ## Zombie-process signature (2026-12-06)
 
@@ -82,7 +89,10 @@ after the window — CronJob is `concurrencyPolicy: Forbid` so no overlap risk.
   (tx 296MB / rx 154MB) through omv in ~6h. This is real phone traffic encryption cost.
   Reassess if the phone's exit-node usage grows; CPU is not the binding constraint
   (memory is), but on a 4-core Pi it is not free either.
-- **minio ~234MB / loki ~41MB** — evaluate footprint if pressure persists.
+- **loki ~41MB** — small; not worth dieting. **minio is part of the appflowy
+  namespace** (load-bearing, see above) — not a diet candidate. Remaining
+  theoretical headroom levers: workload reduction (a user-level decision) or
+  per-deployment right-sizing.
   (standalone `grafana` deploy was zeroed 2026-12-06; kube-prom-grafana remains.)
 - Ad-hoc `du -sh` sweeps over the data disk churn IO for tens of minutes — avoid
   scheduling them during backup windows.
