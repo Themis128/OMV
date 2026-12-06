@@ -1,0 +1,115 @@
+# Fleet canary probes — recreation of box1's wmbox-fleet-watch target list
+# as declarative blackbox probes. Independent-plane checking (omv death)
+# is covered by the omv-ha fleet-watch cron + phone canary — in-cluster
+# probes cannot detect cluster death by design.
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: fleet-internet
+  namespace: monitoring
+  labels: {release: kube-prom, cluster-protection.io/health: "true"}
+spec:
+  interval: 60s
+  jobName: fleet-internet
+  module: tcp_connect
+  prober: {url: blackbox-exporter.monitoring.svc.cluster.local:9115, path: /probe}
+  targets:
+    staticConfig:
+      labels: {app: internet, scope: fleet, crit: "true"}
+      static: ["api.telegram.org:443"]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: fleet-omv-ha-imap
+  namespace: monitoring
+  labels: {release: kube-prom, cluster-protection.io/health: "true"}
+spec:
+  interval: 60s
+  jobName: fleet-omv-ha-imap
+  module: tcp_connect
+  prober: {url: blackbox-exporter.monitoring.svc.cluster.local:9115, path: /probe}
+  targets:
+    staticConfig:
+      labels: {app: omv-ha-imap, scope: fleet, crit: "true"}
+      static: ["192.168.1.130:993"]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: fleet-omv-ha-ssh
+  namespace: monitoring
+  labels: {release: kube-prom, cluster-protection.io/health: "true"}
+spec:
+  interval: 60s
+  jobName: fleet-omv-ha-ssh
+  module: tcp_connect
+  prober: {url: blackbox-exporter.monitoring.svc.cluster.local:9115, path: /probe}
+  targets:
+    staticConfig:
+      labels: {app: omv-ha-host, scope: fleet, crit: "true"}
+      static: ["192.168.1.130:22"]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: fleet-router-ui
+  namespace: monitoring
+  labels: {release: kube-prom, cluster-protection.io/health: "true"}
+spec:
+  interval: 60s
+  jobName: fleet-router-ui
+  module: tcp_connect
+  prober: {url: blackbox-exporter.monitoring.svc.cluster.local:9115, path: /probe}
+  targets:
+    staticConfig:
+      labels: {app: router-ui, scope: fleet, crit: "false"}
+      static: ["192.168.1.1:80"]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: fleet-windows-host
+  namespace: monitoring
+  labels: {release: kube-prom, cluster-protection.io/health: "true"}
+spec:
+  interval: 60s
+  jobName: fleet-windows-host
+  module: tcp_connect
+  prober: {url: blackbox-exporter.monitoring.svc.cluster.local:9115, path: /probe}
+  targets:
+    staticConfig:
+      labels: {app: office-1-win, scope: fleet, crit: "false"}
+      static: ["192.168.1.23:445"]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: fleet-canary-probes
+  namespace: monitoring
+  labels: {release: kube-prom}
+spec:
+  groups:
+  - name: fleet-canary.rules
+    rules:
+    - alert: FleetProbeCritical
+      expr: probe_success{scope="fleet", crit="true"} == 0
+      for: 3m
+      labels: {severity: critical}
+      annotations:
+        summary: "FLEET P1: {{ $labels.app }} unreachable ({{ $labels.instance }})"
+        description: "Critical fleet probe failing for 3+ minutes — mirror of the retired box1 canary."
+    - alert: FleetProbeWarning
+      expr: probe_success{scope="fleet", crit="false"} == 0
+      for: 10m
+      labels: {severity: warning}
+      annotations:
+        summary: "FLEET P2: {{ $labels.app }} unreachable ({{ $labels.instance }})"
+        description: "Non-critical fleet probe failing for 10+ minutes."
+    - alert: SelfhostedProbeDown
+      expr: probe_success{scope="selfhosted"} == 0
+      for: 10m
+      labels: {severity: warning}
+      annotations:
+        summary: "Selfhosted service down: {{ $labels.app }}"
+        description: "{{ $labels.instance }} failing blackbox probe for 10+ minutes."

@@ -8,3 +8,4 @@ resources:
   - grafana.yaml
   - loki.yaml
   - promtail.yaml
+  - fleet-canary-probes.yaml
