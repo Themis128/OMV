@@ -160,7 +160,10 @@ metadata:
   labels:
     app: grafana
 spec:
-  replicas: 1
+  # Orphan standalone Grafana — nothing routes to it (grafana.cloudless.gr →
+  # NodePort 30850 = kube-prom-grafana). Declared 0 so manifest-sync enforces
+  # the 2026-12-06 memory diet; scale back to 1 if ever needed.
+  replicas: 0
   selector:
     matchLabels:
       app: grafana

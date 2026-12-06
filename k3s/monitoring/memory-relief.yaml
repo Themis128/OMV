@@ -112,6 +112,9 @@ spec:
 #                           routes to it (grafana.cloudless.gr → NodePort 30850
 #                           = kube-prom-grafana, the helm release). Scaled to 0.
 #     kubectl scale deploy/grafana -n monitoring --replicas=0
+#     2026-12-07: grafana.yaml in this dir now DECLARES replicas:0 — a manual
+#     scale-to-0 gets reverted by k3s-manifest-sync (:17/hr apply of changed
+#     overlays); declared state must carry the diet.
 #   - deploy/promtail     — duplicate of the promtail DaemonSet (which owns the
 #                           node's log shipping). Scaled to 0.
 #     kubectl scale deploy/promtail -n monitoring --replicas=0
