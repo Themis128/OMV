@@ -5,6 +5,13 @@ name: configure-cloudflared
 # hostnames you pass) → Traefik :18443 via the existing tunnel, then
 # restarts cloudflared. No router port-forward needed.
 #
+# WARNING (2026-12-07): the `cloudless` tunnel is REMOTE-MANAGED — daemons load
+# the Cloudflare-pushed ingress config (version=N in journalctl), not the local
+# file. This workflow updates the local file only; to change live ingress use
+# PUT /accounts/{acct}/cfd_tunnel/e977a490-58c5-4fdb-9155-86832e3e636a/configurations
+# (cloudflare MCP execute tool or Zero Trust dashboard). See
+# docs/memory-relief-runbook.md "Cloudflare Tunnel is remote-managed".
+#
 # Required repository secrets:
 #   TS_OAUTH_CLIENT_ID  Tailscale OAuth client ID (from https://login.tailscale.com/admin/settings/oauth).
 #   TS_OAUTH_SECRET    Tailscale OAuth client secret.

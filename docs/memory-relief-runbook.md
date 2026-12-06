@@ -124,3 +124,29 @@ after the window — CronJob is `concurrencyPolicy: Forbid` so no overlap risk.
 - `free -m` avail should climb above 2GB within ~1h of cooldown.
 - Prometheus RSS should stay well under the 640Mi cap.
 - phone-canary down[] list empties as services stop slow-flapping.
+
+## Cloudflare Tunnel is remote-managed — local config.yml is inert (2026-12-07)
+
+The `cloudless` tunnel (e977a490-58c5-4fdb-9155-86832e3e636a) loads its ingress
+from the **Cloudflare-pushed remote config** (`Updated to new configuration
+version=N` in `journalctl -u cloudflared`), NOT from `/etc/cloudflared/config.yml`
+on omv or omv-ha. Editing local files does nothing to routing — both daemons were
+serving v287 which still pointed `omv`/`files`/`auth` at the dead authentik
+NodePort `:30910`, while a stale parallel-session fix only lived in the local
+file and got wiped the moment the daemon reloaded remote config.
+
+Fix path (verified): the **`cloudflare` MCP `execute` tool** calls
+`PUT /accounts/{acct}/cfd_tunnel/{id}/configurations` with the session's OAuth —
+no API token needed. All `cfut_*` tokens in cu130-slim `.env` are valid but lack
+Tunnel:Edit (error 1001); there is no Global API Key. `cf`/`wrangler` CLI cannot
+PUT tunnel configurations. Fallback: Zero Trust dashboard → Networks → Tunnels
+→ cloudless → Public Hostnames.
+
+Applied v288: `omv.cloudless.gr` → `http://192.168.1.128:9080` (host nginx),
+`files.cloudless.gr` → `http://192.168.1.128:3671` (fb_forward → filebrowser).
+`auth.cloudless.gr` intentionally left at `:30910` — 502s until authentik is
+restored; do not repoint it elsewhere.
+
+Corollary: `.github/workflows/configure-cloudflared.yml` only writes the local
+file — it CANNOT change live ingress for this tunnel. If it's ever used for
+routing changes, it needs an API-push step instead of (or after) the file write.

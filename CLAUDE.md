@@ -65,7 +65,10 @@ To trigger a workflow, update `triggered_at` in the JSON file and push to main:
   tunnel path (the old 18080/18443 Traefik override was retired 2026-12-06).
   Public TLS is handled by Cloudflare Universal SSL automatically; the origin leg uses
   `noTLSVerify: true`, so Traefik's default self-signed cert is fine and **cert-manager is
-  not required**. No port forwarding, no Route 53 DNS-based failover, no direct WAN IP
+  not required**. The tunnel is **remote-managed**: live ingress comes from the
+  Cloudflare-pushed config (v288+), not `/etc/cloudflared/config.yml` — edit via
+  `PUT .../cfd_tunnel/{id}/configurations` (cloudflare MCP or dashboard), never the
+  local file (see docs/memory-relief-runbook.md). No port forwarding, no Route 53 DNS-based failover, no direct WAN IP
   exposure. **Single-node since 2026-08-08** — no intra-cluster HA; the
   keepalived/etcd-peer docs in `docs/` are historical.
 - **AWS serverless app (cloudless.gr CloudFront + Lambda, SST-managed)**: stays as it is — out of
