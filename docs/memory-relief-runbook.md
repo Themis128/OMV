@@ -73,6 +73,18 @@ less than the breakage its absence causes.
 If memory headroom is genuinely needed, the correct lever is per-deployment
 resource right-sizing (caps/requests), never scale-to-0 of this namespace.
 
+**"Mystery re-scaler" resolved (2026-12-07)**: after the 2026-12-06 scale-to-0,
+all 9 deployments returned to 1 within ~2.5min — twice (22:09, 22:26 UTC).
+Every automation surface was ruled out (host cron/timers/monit, all in-cluster
+CronJobs, RBAC-bound SAs, webhooks, GitHub workflows, WSL+Windows crons).
+The actor was a **parallel agent session** that had identified the
+load-bearing dependency and restored replicas deliberately — commit `4b0812e`
+landed 26s after the second resurrection. Forensic note: `kubectl scale`
+writes via the `/scale` subresource leave **no managedFields trail** on this
+k3s build, so `managedFields` cannot identify the scaler; `kubectl apply`
+does leave `kubectl-client-side-apply` (stale July timestamp proved no
+manifest re-apply happened).
+
 ## Zombie-process signature (2026-12-06)
 
 `espocrm-mariadb` accumulated **91 zombie children** during the starvation
