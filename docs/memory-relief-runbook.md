@@ -38,6 +38,28 @@ churn, not failure. Judge recovery by `free -m` avail climbing, not by load alon
    (orphan; public Grafana is kube-prom-grafana on NodePort 30850) and
    `deploy/promtail` (DaemonSet already ships logs). Reversible.
 
+## authentik (namespace authentik) — SSO/forward-auth for the fleet
+
+**Load-bearing — do NOT retire.** The embedded outpost proxies forward-auth
+for ~10+ `*.cloudless.gr` services (mautic, jupyter, alertmanager, cadvisor,
+env, omv, n8n-sandbox, novnc, …). ~1.1Gi total (server+worker+pg+redis).
+
+2026-12-06 fixes (all live, helm-managed namespace — not in this repo):
+- `AUTHENTIK_WEB__WORKERS=1` env on `deploy/authentik-server` — maintainer-
+  endorsed idle-RAM reduction (goauthentik/authentik#17869; default 2).
+- **Probe flap root cause**: readiness/liveness `timeoutSeconds: 1` killed the
+  pod during slow boots under load (70+ restarts). Now `timeoutSeconds: 10`,
+  readiness `initialDelaySeconds: 120`/`failureThreshold: 5`, liveness
+  `initialDelaySeconds: 180`/`failureThreshold: 5`. Boot takes ~8min on this
+  box — the old probes could never survive it. Re-apply after any helm
+  upgrade of the authentik release.
+
+## AppFlowy (namespace appflowy) — ~570Mi, owner decision pending
+
+Publicly exposed (`appflowy.cloudless.gr` → NodePort 30810) but DB shows
+**1 user / 1 workspace**. If unused: `kubectl scale` all appflowy deploys
+to 0 reclaims ~570Mi instantly (reversible). Not touched — owner's call.
+
 ## Zombie-process signature (2026-12-06)
 
 `espocrm-mariadb` accumulated **91 zombie children** during the starvation
