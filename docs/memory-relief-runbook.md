@@ -60,7 +60,8 @@ env, omv, n8n-sandbox, novnc, …). ~1.1Gi total (server+worker+pg+redis).
 ~570Mi memory win) was a mistake: AppFlowy is the **contact-form/editorial
 backend for production cloudless.gr** (`cloudless-app` calls
 `nginx.appflowy.svc.cluster.local`; `listSubmissions` reads `[Contact]`
-workspace rows — see serena memory `omv-tailscale-podroute-incident-2026-12`).
+workspace rows — see serena memory `omv-tailscale-podroute-incident-2026-12`
+in the **cu130-slim** project's `.serena/memories/`, not this repo's).
 Scaling it to 0 502s the public contact pipeline, not just the stale UI.
 The "single user, stale 6 weeks" observation measured the wrong thing —
 the UI is idle but the API path is production.
