@@ -1,4 +1,4 @@
-OMV Health Check — OMV-HA — 2026-12-05 16:37:16 EET
+OMV Health Check — OMV-HA — 2026-12-06 17:10:20 EET
 
 === OMV engine daemon ===
   [PASS] OpenMediaVault not installed on this host — skipping OMV checks
@@ -7,40 +7,40 @@ OMV Health Check — OMV-HA — 2026-12-05 16:37:16 EET
   [PASS] no failed units
 
 === Journal errors (this boot) ===
-  [WARN] 71 error-level journal entries (showing last 10)
-      Dec 05 06:00:14 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
-      Dec 05 08:17:21 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
-      Dec 05 08:23:24 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
-      Dec 05 08:29:29 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
-      Dec 05 10:40:33 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
-      Dec 05 10:42:34 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
-      Dec 05 10:44:35 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
-      Dec 05 12:55:39 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
-      Dec 05 13:03:43 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
-      Dec 05 13:05:44 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+  [WARN] 88 error-level journal entries (showing last 10)
+      Dec 06 16:08:45 OMV-HA dovecot[934]: auth(tbaltzakis@cloudless.gr): Error: userdb: client doesn't have lookup permissions for this user: userdb uid (5000) doesn't match peer uid (1000) (to bypass this check, set: service auth { unix_listener /run/dovecot/auth-userdb { mode=0777 } })
+      Dec 06 16:08:48 OMV-HA dovecot[934]: auth(tbaltzakis@cloudless.gr): Error: userdb: client doesn't have lookup permissions for this user: userdb uid (5000) doesn't match peer uid (1000) (to bypass this check, set: service auth { unix_listener /run/dovecot/auth-userdb { mode=0777 } })
+      Dec 06 16:24:06 OMV-HA dovecot[934]: auth(tbaltzakis@cloudless.gr): Error: userdb: client doesn't have lookup permissions for this user: userdb uid (5000) doesn't match peer uid (1000) (to bypass this check, set: service auth { unix_listener /run/dovecot/auth-userdb { mode=0777 } })
+      Dec 06 16:30:19 OMV-HA sshd-session[9049]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 06 16:31:19 OMV-HA sshd-session[9339]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 06 16:36:19 OMV-HA sshd-session[10996]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 06 16:44:19 OMV-HA sshd-session[13325]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 06 16:47:19 OMV-HA sshd-session[14502]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 06 17:03:19 OMV-HA sshd-session[19310]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 06 17:04:19 OMV-HA sshd-session[19363]: error: kex_exchange_identification: read: Connection reset by peer
 
 === Kernel messages (errors and worse) ===
-  [WARN] 63 kernel error message(s)
-      [141166.879684] hwmon hwmon1: Undervoltage detected!
-      [149394.224283] hwmon hwmon1: Undervoltage detected!
-      [149757.106724] hwmon hwmon1: Undervoltage detected!
-      [150122.005280] hwmon hwmon1: Undervoltage detected!
-      [157986.472209] hwmon hwmon1: Undervoltage detected!
+  [WARN] 68 kernel error message(s)
       [158107.432930] hwmon hwmon1: Undervoltage detected!
       [158228.393750] hwmon hwmon1: Undervoltage detected!
       [166092.857663] hwmon hwmon1: Undervoltage detected!
       [166576.700187] hwmon hwmon1: Undervoltage detected!
       [166697.660715] hwmon hwmon1: Undervoltage detected!
+      [184243.024840] hwmon hwmon1: Undervoltage detected!
+      [193077.181301] hwmon hwmon1: Undervoltage detected!
+      [210015.716394] hwmon hwmon1: Undervoltage detected!
+      [210620.524334] hwmon hwmon1: Undervoltage detected!
+      [226714.344834] hwmon hwmon1: Undervoltage detected!
 
 === Disk usage ===
   [PASS] / is 58% full
   [PASS] /boot/firmware is 14% full
 
 === Memory ===
-  [PASS] 36% memory available (348MB / 954MB)
+  [PASS] 38% memory available (370MB / 954MB)
 
 === Load average ===
-  [PASS] 5-min load 0.37 (4 cores)
+  [PASS] 5-min load 0.25 (4 cores)
 
 === Power ===
   [WARN] under-voltage has occurred since boot (get_throttled=0x50000)
@@ -48,7 +48,7 @@ OMV Health Check — OMV-HA — 2026-12-05 16:37:16 EET
 
 === APT repositories ===
   [PASS] apt update is clean
-  [WARN] 4 package(s) upgradable
+  [WARN] 1 package(s) upgradable
 
 === Logrotate ===
   [PASS] logrotate configuration is valid

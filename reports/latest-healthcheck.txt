@@ -1,41 +1,38 @@
-OMV Health Check — omv — 2026-12-05 16:26:00 EET
+OMV Health Check — omv — 2026-12-06 16:28:03 EET
 
 === OMV engine daemon ===
   [PASS] openmediavault-engined is running
 
 === Failed systemd units ===
-  [FAIL] 3 failed unit(s)
-      ●
-      ●
-      ●
+  [PASS] no failed units
 
 === Journal errors (this boot) ===
-  [WARN] 740 error-level journal entries (showing last 10)
-      Dec 05 15:11:43 omv monit[1240]: 'omv' loadavg (5min) of 22.5 matches resource limit [loadavg (5min) > 20.0]
-      Dec 05 15:12:13 omv monit[1240]: 'omv' loadavg (5min) of 20.6 matches resource limit [loadavg (5min) > 20.0]
-      Dec 05 16:03:28 omv monit[1240]: 'omv' loadavg (1min) of 27.5 matches resource limit [loadavg (1min) > 24.0]
-      Dec 05 16:04:00 omv monit[1240]: 'omv' loadavg (1min) of 25.9 matches resource limit [loadavg (1min) > 24.0]
-      Dec 05 16:04:30 omv monit[1240]: 'omv' loadavg (1min) of 26.2 matches resource limit [loadavg (1min) > 24.0]
-      Dec 05 16:05:00 omv monit[1240]: 'omv' loadavg (1min) of 25.0 matches resource limit [loadavg (1min) > 24.0]
-      Dec 05 16:05:30 omv monit[1240]: 'omv' loadavg (1min) of 25.8 matches resource limit [loadavg (1min) > 24.0]
-      Dec 05 16:07:09 omv monit[1240]: 'omv' loadavg (5min) of 22.0 matches resource limit [loadavg (5min) > 20.0]
-      Dec 05 16:07:39 omv monit[1240]: 'omv' loadavg (5min) of 21.7 matches resource limit [loadavg (5min) > 20.0]
-      Dec 05 16:08:09 omv monit[1240]: 'omv' loadavg (5min) of 20.7 matches resource limit [loadavg (5min) > 20.0]
+  [WARN] 1119 error-level journal entries (showing last 10)
+      Dec 06 05:14:15 omv sshd-session[39325]: error: bind [::]:12436: Address already in use
+      Dec 06 05:14:15 omv sshd-session[39325]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12436
+      Dec 06 05:14:33 omv sshd-session[40418]: error: bind [::]:12436: Address already in use
+      Dec 06 05:14:33 omv sshd-session[40418]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12436
+      Dec 06 05:14:48 omv sshd-session[40936]: error: bind [::]:12436: Address already in use
+      Dec 06 05:14:48 omv sshd-session[40936]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12436
+      Dec 06 05:15:04 omv sshd-session[41942]: error: bind [::]:12436: Address already in use
+      Dec 06 05:15:04 omv sshd-session[41942]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12436
+      Dec 06 06:33:13 omv kernel: Memory cgroup out of memory: Killed process 14187 (loki) total-vm:1615732kB, anon-rss:258528kB, file-rss:40kB, shmem-rss:0kB, UID:10001 pgtables:816kB oom_score_adj:992
+      Dec 06 07:03:06 omv monit[1249]: 'omv' loadavg (1min) of 28.2 matches resource limit [loadavg (1min) > 24.0]
 
 === Kernel messages (errors and worse) ===
   [PASS] no kernel error messages
 
 === Disk usage ===
-  [PASS] / is 34% full
+  [PASS] / is 35% full
   [PASS] /boot/firmware is 15% full
-  [PASS] /srv/dev-disk-by-uuid-a9a5a108-8095-4b7b-8011-716889995cd7 is 54% full
-  [PASS] /srv/dev-disk-by-uuid-fa6231ab-eae7-40ea-a4b6-400f767a89d7 is 61% full
+  [PASS] /srv/dev-disk-by-uuid-fa6231ab-eae7-40ea-a4b6-400f767a89d7 is 62% full
+  [PASS] /srv/dev-disk-by-uuid-a9a5a108-8095-4b7b-8011-716889995cd7 is 56% full
 
 === Memory ===
-  [WARN] 11% memory available (897MB / 7954MB)
+  [WARN] 12% memory available (986MB / 7954MB)
 
 === Load average ===
-  [WARN] 5-min load 7.21 (>= 4 cores)
+  [WARN] 5-min load 7.67 (>= 4 cores)
 
 === Power ===
   [PASS] no undervoltage or throttling
@@ -54,4 +51,4 @@ OMV Health Check — omv — 2026-12-05 16:26:00 EET
   [WARN] smartctl not installed — skipping SMART checks
 
 === Summary ===
-  10 passed, 5 warnings, 1 failures
+  11 passed, 5 warnings, 0 failures
