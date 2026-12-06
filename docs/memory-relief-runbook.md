@@ -88,12 +88,20 @@ manifest re-apply happened).
 
 ## Zombie-process signature (2026-12-06)
 
-`espocrm-mariadb` accumulated **91 zombie children** during the starvation
-window — wedged `mariadbd` stops reaping. Symptom check:
-`ps -eo stat,comm | awk '$1 ~ /Z/' | wc -l`. Fix: delete the mariadb pod
-(`kubectl -n espocrm delete pod -l app=espocrm-mariadb`); fresh pod reaps
-cleanly. Also delete stuck `mariadb-xbstream-backup-*` pods (Error/Unknown)
-after the window — CronJob is `concurrencyPolicy: Forbid` so no overlap risk.
+`espocrm-mariadb` accumulates zombie children **chronically**, not just in
+starvation windows (91 during the incident; 29 more within 3h of a fresh pod).
+Root cause: orphaned kubelet exec probes reparent to `mariadbd` as container
+PID 1, which never `wait()`s. Pod restarts buy ~2h — not a fix.
+**Durable fix applied 2026-12-07**: `shareProcessNamespace: true` on the
+espocrm-mariadb deployment — the pause container becomes PID 1 and reaps
+orphans. If the namespace is ever re-rendered by helm, re-apply:
+`kubectl -n espocrm patch deploy espocrm-mariadb --type merge -p
+'{"spec":{"template":{"spec":{"shareProcessNamespace":true}}}}'`.
+Symptom check: `ps -eo stat,comm | awk '$1 ~ /Z/' | wc -l` (1–2 transient
+strays like wget/php are normal; >5 under mariadbd = regression).
+Also delete stuck `mariadb-xbstream-backup-*` pods (Error/Unknown)
+after a starvation window — CronJob is `concurrencyPolicy: Forbid` so no
+overlap risk.
 
 ## Standing contributors to watch
 
