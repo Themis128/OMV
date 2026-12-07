@@ -158,6 +158,9 @@ restored; do not repoint it elsewhere.
 Corollary: `.github/workflows/configure-cloudflared.yml` only writes the local
 file — it CANNOT change live ingress for this tunnel. If it's ever used for
 routing changes, it needs an API-push step instead of (or after) the file write.
+Likewise the `cloudflared-drift-check` CronJob (*/6h, SSH-diffs the two local
+files) now only verifies file symmetry — it cannot detect live routing drift;
+keep the local files consistent anyway for operator reference.
 
 ## kube-cleanup-operator — scaled to 0 (2026-12-07)
 
