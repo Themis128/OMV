@@ -20,7 +20,7 @@ alert() {
 }
 
 # --- Deployments intentionally dieted to 0 (update when diet policy changes)
-DIETED=" authentik-server authentik-worker authentik-redis authentik-postgres authentik-embedded-outpost n8n postiz postiz-postgres postiz-redis grafana promtail cloudflare-tunnel kuma-slack-bridge kube-cleanup-operator "
+DIETED=" n8n grafana promtail cloudflare-tunnel kuma-slack-bridge kube-cleanup-operator "
 
 # 1. Unauthorized scale-downs: any deployment at replicas=0 outside the dieted set
 while IFS=' ' read -r ns name rep; do
