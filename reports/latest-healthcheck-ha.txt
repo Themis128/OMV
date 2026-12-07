@@ -1,4 +1,4 @@
-OMV Health Check — OMV-HA — 2026-12-06 17:10:20 EET
+OMV Health Check — OMV-HA — 2026-12-07 19:13:57 EET
 
 === OMV engine daemon ===
   [PASS] OpenMediaVault not installed on this host — skipping OMV checks
@@ -7,40 +7,40 @@ OMV Health Check — OMV-HA — 2026-12-06 17:10:20 EET
   [PASS] no failed units
 
 === Journal errors (this boot) ===
-  [WARN] 88 error-level journal entries (showing last 10)
-      Dec 06 16:08:45 OMV-HA dovecot[934]: auth(tbaltzakis@cloudless.gr): Error: userdb: client doesn't have lookup permissions for this user: userdb uid (5000) doesn't match peer uid (1000) (to bypass this check, set: service auth { unix_listener /run/dovecot/auth-userdb { mode=0777 } })
-      Dec 06 16:08:48 OMV-HA dovecot[934]: auth(tbaltzakis@cloudless.gr): Error: userdb: client doesn't have lookup permissions for this user: userdb uid (5000) doesn't match peer uid (1000) (to bypass this check, set: service auth { unix_listener /run/dovecot/auth-userdb { mode=0777 } })
-      Dec 06 16:24:06 OMV-HA dovecot[934]: auth(tbaltzakis@cloudless.gr): Error: userdb: client doesn't have lookup permissions for this user: userdb uid (5000) doesn't match peer uid (1000) (to bypass this check, set: service auth { unix_listener /run/dovecot/auth-userdb { mode=0777 } })
-      Dec 06 16:30:19 OMV-HA sshd-session[9049]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 06 16:31:19 OMV-HA sshd-session[9339]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 06 16:36:19 OMV-HA sshd-session[10996]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 06 16:44:19 OMV-HA sshd-session[13325]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 06 16:47:19 OMV-HA sshd-session[14502]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 06 17:03:19 OMV-HA sshd-session[19310]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 06 17:04:19 OMV-HA sshd-session[19363]: error: kex_exchange_identification: read: Connection reset by peer
+  [WARN] 82 error-level journal entries (showing last 10)
+      Dec 06 23:37:19 OMV-HA sshd-session[8496]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 06 23:38:19 OMV-HA sshd-session[8953]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 06 23:39:19 OMV-HA sshd-session[9141]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 06 23:40:19 OMV-HA sshd-session[9519]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 06 23:54:19 OMV-HA sshd-session[13446]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 06 23:56:19 OMV-HA sshd-session[14046]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 07 00:59:19 OMV-HA sshd-session[33310]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 07 05:05:35 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 07 13:55:58 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 07 16:11:04 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
 
 === Kernel messages (errors and worse) ===
-  [WARN] 68 kernel error message(s)
-      [158107.432930] hwmon hwmon1: Undervoltage detected!
-      [158228.393750] hwmon hwmon1: Undervoltage detected!
-      [166092.857663] hwmon hwmon1: Undervoltage detected!
-      [166576.700187] hwmon hwmon1: Undervoltage detected!
+  [WARN] 72 kernel error message(s)
       [166697.660715] hwmon hwmon1: Undervoltage detected!
       [184243.024840] hwmon hwmon1: Undervoltage detected!
       [193077.181301] hwmon hwmon1: Undervoltage detected!
       [210015.716394] hwmon hwmon1: Undervoltage detected!
       [210620.524334] hwmon hwmon1: Undervoltage detected!
       [226714.344834] hwmon hwmon1: Undervoltage detected!
+      [285279.503121] hwmon hwmon1: Undervoltage detected!
+      [310689.318081] hwmon hwmon1: Undervoltage detected!
+      [342512.073460] hwmon hwmon1: Undervoltage detected!
+      [350618.460249] hwmon hwmon1: Undervoltage detected!
 
 === Disk usage ===
   [PASS] / is 58% full
   [PASS] /boot/firmware is 14% full
 
 === Memory ===
-  [PASS] 38% memory available (370MB / 954MB)
+  [PASS] 35% memory available (337MB / 954MB)
 
 === Load average ===
-  [PASS] 5-min load 0.25 (4 cores)
+  [PASS] 5-min load 0.27 (4 cores)
 
 === Power ===
   [WARN] under-voltage has occurred since boot (get_throttled=0x50000)
@@ -48,7 +48,7 @@ OMV Health Check — OMV-HA — 2026-12-06 17:10:20 EET
 
 === APT repositories ===
   [PASS] apt update is clean
-  [WARN] 1 package(s) upgradable
+  [PASS] all packages up to date
 
 === Logrotate ===
   [PASS] logrotate configuration is valid
@@ -60,4 +60,4 @@ OMV Health Check — OMV-HA — 2026-12-06 17:10:20 EET
   [WARN] smartctl not installed — skipping SMART checks
 
 === Summary ===
-  9 passed, 6 warnings, 0 failures
+  10 passed, 5 warnings, 0 failures
