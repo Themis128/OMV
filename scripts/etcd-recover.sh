@@ -53,7 +53,7 @@ fi
 # --- 1. Stop omv-ha k3s (best-effort — may already be down) ---
 log "1/6  stopping k3s on omv-ha (${OMV_HA_HOST})"
 if ssh -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new "${OMV_HA_HOST}" \
-    'sudo systemctl stop k3s 2>/dev/null; echo stopped' 2>/dev/null; then
+    'sudo systemctl stop k3s-k3s-omv 2>/dev/null; echo stopped' 2>/dev/null; then
   ok "omv-ha k3s stopped"
 else
   warn "could not SSH to omv-ha — assuming it is already down"
@@ -61,7 +61,7 @@ fi
 
 # --- 2. Stop k3s on this node ---
 log "2/6  stopping k3s on $(hostname -s)"
-systemctl stop k3s
+systemctl stop k3s-k3s-omv
 ok "k3s stopped"
 
 # --- 3. Snapshot etcd data before reset (best-effort) ---
@@ -85,7 +85,7 @@ ok "cluster-reset complete"
 
 # --- 5. Restart k3s ---
 log "5/6  starting k3s"
-systemctl start k3s
+systemctl start k3s-k3s-omv
 
 log "  waiting up to 120 s for node Ready"
 deadline=$(( $(date +%s) + 120 ))
@@ -119,7 +119,7 @@ fi
 if [[ "${rejoin,,}" == "y" ]]; then
   log "restarting k3s agent on omv-ha (${OMV_HA_HOST})"
   if ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=accept-new "${OMV_HA_HOST}" \
-      'sudo systemctl restart k3s 2>/dev/null && echo restarted' 2>/dev/null; then
+      'sudo systemctl restart k3s-k3s-omv 2>/dev/null && echo restarted' 2>/dev/null; then
     ok "omv-ha k3s agent restarted"
   else
     warn "could not SSH to omv-ha — it will reconnect on its own when reachable"

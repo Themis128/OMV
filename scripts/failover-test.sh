@@ -8,12 +8,12 @@
 #
 # Steps:
 #   1. Snapshot kubectl get nodes / pods.
-#   2. SSH omv: sudo systemctl stop k3s.
+#   2. SSH omv: sudo systemctl stop k3s-k3s-omv.
 #   3. Switch local KUBECONFIG to omv-ha API endpoint, wait for kubectl to
 #      respond (omv-ha promotes itself to leader).
 #   4. Curl the app to confirm traffic still flows (klipper-lb survives a
 #      control-plane stop because dataplane is independent).
-#   5. SSH omv: sudo systemctl start k3s. Wait for both nodes Ready.
+#   5. SSH omv: sudo systemctl start k3s-k3s-omv. Wait for both nodes Ready.
 #   6. Verify quorum reformed.
 set -euo pipefail
 
@@ -52,7 +52,7 @@ kubectl get nodes
 kubectl -n cloudless get pods -o wide
 
 log "2/6 stopping k3s on ${PRIMARY_NODE}"
-ssh -o BatchMode=yes "${PRIMARY_HOST}" 'sudo systemctl stop k3s'
+ssh -o BatchMode=yes "${PRIMARY_HOST}" 'sudo systemctl stop k3s-k3s-omv'
 
 # Build a temporary kubeconfig pointing at the secondary API so we don't lose
 # control when the primary goes down.
@@ -84,7 +84,7 @@ else
 fi
 
 log "5/6 restarting k3s on ${PRIMARY_NODE}"
-ssh -o BatchMode=yes "${PRIMARY_HOST}" 'sudo systemctl start k3s'
+ssh -o BatchMode=yes "${PRIMARY_HOST}" 'sudo systemctl start k3s-k3s-omv'
 
 log "  waiting for ${PRIMARY_NODE} Ready"
 for _ in $(seq 1 60); do

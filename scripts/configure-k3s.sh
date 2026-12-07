@@ -19,7 +19,7 @@
 #   DATA_DIR          /srv/dev-disk-by-uuid-a9a5a108-8095-4b7b-8011-716889995cd7/k3s
 #
 # After writing the config, restart k3s to apply:
-#   sudo systemctl restart k3s
+#   sudo systemctl restart k3s-k3s-omv
 
 set -euo pipefail
 
@@ -110,4 +110,4 @@ if command -v kubectl &>/dev/null && kubectl get secret pi-standby-aws-creds -n 
   echo "[configure-k3s] updated pi-standby-aws-creds secret"
 fi
 
-echo "[configure-k3s] restart k3s to apply: sudo systemctl restart k3s"
+echo "[configure-k3s] restart k3s to apply: sudo systemctl restart k3s-k3s-omv"

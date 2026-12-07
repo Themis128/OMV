@@ -136,11 +136,11 @@ aws s3 cp s3://cloudless-etcd-snapshots/<snapshot>.zip /tmp/ --profile cloudless
 
 # 2) on omv-ha, reset etcd from the snapshot (this rewrites cluster state —
 #    do NOT run unless omv is truly gone for good)
-sudo systemctl stop k3s
+sudo systemctl stop k3s-k3s-omv
 sudo k3s server \
   --cluster-reset \
   --cluster-reset-restore-path=/tmp/<snapshot>.zip
-sudo systemctl start k3s
+sudo systemctl start k3s-k3s-omv
 
 # 3) verify
 kubectl get nodes
@@ -160,7 +160,7 @@ used by k3s for etcd S3 snapshots.
    ```bash
    sudo ETCD_S3_ACCESS_KEY=<new-id> ETCD_S3_SECRET_KEY=<new-secret> \
      ~/OMV/scripts/configure-k3s.sh
-   sudo systemctl restart k3s
+   sudo systemctl restart k3s-k3s-omv
    ```
 3. Verify next snapshot lands in S3:
    ```bash

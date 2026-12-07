@@ -233,3 +233,15 @@ on omv → fleet-drift check #6 runs unattended. To revoke tunnel scope:
 `PUT /user/tokens/2242aa2b80ab…` dropping the two tunnel group ids
 (`efea2ab8…` Read, `c07321b0…` Write). Note: account is at the 50-token
 quota — minting anything new requires deleting a stale token first.
+
+## UFW + LAN reachability (2026-12-08 flap)
+
+UFW on omv is intentionally `active` with `deny incoming` and a curated ruleset
+(`cloudless-ssh-lan` 22/tcp, 41641/udp DERP, 9080/3670 LAN, DNAT forwards for
+omv-ha). ICMP echo is not listed — `.128` can be ping-dead while the host is
+fully up. Before declaring an outage probe `100.74.191.58` (tailnet `github-omv`)
+and `192.168.1.200` — tailscale survives LAN policy changes because its flows
+are inside-initiated. During the flap a maintenance lane cleanly stopped k3s to
+rebuild firewall state; `cloudflared-drift-check` cronjob was suspended since
+its premise (diffing local config.yml files) is dead under remote-managed
+tunnels — real ingress drift is fleet-drift check #6 now.

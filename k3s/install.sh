@@ -15,7 +15,7 @@
 # After installing, write the cluster config (etcd S3 credentials etc.):
 #   sudo ETCD_S3_ACCESS_KEY=AKIAxxxxxxxx ETCD_S3_SECRET_KEY=xxxxxxxx \
 #     ./scripts/configure-k3s.sh
-#   sudo systemctl restart k3s
+#   sudo systemctl restart k3s-k3s-omv
 # See k3s/config.example.yaml for all available fields.
 set -euo pipefail
 
