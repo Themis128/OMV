@@ -210,6 +210,17 @@ revisit only if sdb1 pressure ever makes the PVC bytes matter.
 - `n8n`/`postiz` (302→Access→backend-off) — dieted to 0; routes revive
   automatically on scale-up. Leave all routes as-is.
 
+## Automation deployed (2026-12-07)
+
+- `ops/tunnel-ingress/` — desired-ingress.json (v288) + idempotent
+  `tunnel_ingress.py --check/--apply` (CF_TUNNEL_TOKEN); also installed at
+  /usr/local/share/tunnel-ingress on omv.
+- `ops/fleet-drift/` — hourly alert-only timer on omv (installed + armed):
+  unauthorized scale-downs, helm-job churn loops, MissingJob regressions,
+  zombie count, cloudflared liveness, optional tunnel drift. Opt-out:
+  `touch /etc/fleet-drift.disabled`. Whitelist updates live in the script's
+  DIETED line — keep it in sync with diet policy.
+
 ## Tunnel-scoped CF API token — human gate (exact recipe)
 
 The `cloudflare` MCP `execute` session can push tunnel config, but no
