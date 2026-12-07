@@ -184,3 +184,39 @@ it also reaps failed-job pods that are the only post-mortem evidence.
 Related: `cloudflare-tunnel` Deployment in ns `cloudless` (0 replicas)
 is an ad-hoc in-cluster replica of the tunnel — the real cloudflared
 runs as systemd on omv + omv-ha. Left in place; it is dead weight only.
+
+## authentik — frozen at 0 (evidence-based verdict, 2026-12-07)
+
+authentik has **zero live consumers**, verified end-to-end:
+- CF Access account has exactly one IdP — One-time PIN; no Access
+  application references authentik (the only authentik-tagged app is its
+  own admin route `auth.cloudless.gr/if/admin`).
+- omv/files tunnel routes repointed off its `:30910` NodePort (v288).
+- No repo, `.env`, or pod-env reference to `auth.cloudless.gr` anywhere.
+- ~3h at 0 replicas with zero impact observed.
+
+Decision: **keep frozen at 0** — captures ~940MB of relief while remaining
+revivable in minutes. Full retirement (namespace + PVC deletion) only buys
+PVC disk space and forfeits a configured IdP (users/outposts/providers);
+revisit only if sdb1 pressure ever makes the PVC bytes matter.
+`auth.cloudless.gr` staying 502 is honest state.
+
+## "Dead" tunnel routes that aren't (verified 2026-12-07)
+
+- `logs.cloudless.gr` → `:30820` = `alert-manager/alert-api` — API-only
+  receiver, 404 on `/` is normal.
+- `signal.cloudless.gr` → `:8090` + `push.cloudless.gr` → `:7867` — host
+  docker-proxy API services, 404 on `/` is normal.
+- `n8n`/`postiz` (302→Access→backend-off) — dieted to 0; routes revive
+  automatically on scale-up. Leave all routes as-is.
+
+## Tunnel-scoped CF API token — human gate (exact recipe)
+
+The `cloudflare` MCP `execute` session can push tunnel config, but no
+`cfut_*` token in `.env` has Tunnel scope and OAuth can't mint tokens
+(`API Tokens Write` not grantable via OAuth). To mint one for the fleet:
+dash.cloudflare.com → My Profile → API Tokens → Create Token →
+permissions: **Account → Cloudflare Tunnel → Edit** (+ Read), account =
+cloudless account (fb7dc7b6…), then store as `CF_TUNNEL_TOKEN` in the
+SocialAuto secret store / cu130-slim `.env` mirror. Optional — the MCP
+lane already covers every tunnel edit we've needed.
