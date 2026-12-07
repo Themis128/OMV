@@ -16,7 +16,7 @@ env:
 
 jobs:
   approve:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, OMV]
     steps:
       - name: Approve subnet route 192.168.1.0/24 for omv
         env:
