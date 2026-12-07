@@ -1,0 +1,222 @@
+{
+  "ingress": [
+    {
+      "hostname": "mail-ingest.cloudless.gr",
+      "service": "http://192.168.1.130:80"
+    },
+    {
+      "hostname": "cloudless.gr",
+      "service": "http://192.168.1.128:30300",
+      "originRequest": {
+        "connectTimeout": 30,
+        "httpHostHeader": "cloudless.gr"
+      }
+    },
+    {
+      "hostname": "manage.cloudless.gr",
+      "service": "http://192.168.1.128:30460",
+      "originRequest": {
+        "connectTimeout": 30,
+        "httpHostHeader": "manage.cloudless.gr"
+      }
+    },
+    {
+      "hostname": "pi-origin.cloudless.gr",
+      "service": "http://192.168.1.128:30300",
+      "originRequest": {
+        "connectTimeout": 30,
+        "httpHostHeader": "pi-origin.cloudless.gr"
+      }
+    },
+    {
+      "hostname": "grafana.cloudless.gr",
+      "service": "http://192.168.1.128:30850",
+      "originRequest": {
+        "noTLSVerify": true
+      }
+    },
+    {
+      "hostname": "postiz.cloudless.gr",
+      "service": "http://192.168.1.128:30500",
+      "originRequest": {
+        "connectTimeout": 10
+      }
+    },
+    {
+      "hostname": "espocrm.cloudless.gr",
+      "service": "http://192.168.1.128:30700",
+      "originRequest": {
+        "connectTimeout": 15,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "appflowy.cloudless.gr",
+      "service": "http://192.168.1.128:30810",
+      "originRequest": {
+        "connectTimeout": 15,
+        "httpHostHeader": "appflowy.cloudless.gr",
+        "noTLSVerify": false,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "n8n.cloudless.gr",
+      "service": "http://192.168.1.128:30900",
+      "originRequest": {
+        "connectTimeout": 15,
+        "httpHostHeader": "n8n.cloudless.gr",
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "kuma.cloudless.gr",
+      "service": "http://192.168.1.128:32501",
+      "originRequest": {
+        "connectTimeout": 15,
+        "httpHostHeader": "kuma.cloudless.gr",
+        "noTLSVerify": false,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "ntfy.cloudless.gr",
+      "service": "http://192.168.1.128:30080",
+      "originRequest": {
+        "connectTimeout": 15,
+        "httpHostHeader": "ntfy.cloudless.gr",
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "docs.cloudless.gr",
+      "service": "http://192.168.1.128:30901",
+      "originRequest": {
+        "connectTimeout": 15,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "meili.cloudless.gr",
+      "service": "http://192.168.1.128:30902",
+      "originRequest": {
+        "connectTimeout": 10,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "webmail.cloudless.gr",
+      "service": "http://192.168.1.130:80",
+      "originRequest": {
+        "connectTimeout": 15
+      }
+    },
+    {
+      "hostname": "logs.cloudless.gr",
+      "service": "http://192.168.1.128:30820",
+      "originRequest": {
+        "connectTimeout": 10,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "ntfy-ws.cloudless.gr",
+      "service": "http://192.168.1.128:30080",
+      "originRequest": {
+        "connectTimeout": 15,
+        "httpHostHeader": "ntfy-ws.cloudless.gr",
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "cloud.cloudless.gr",
+      "service": "http://192.168.1.128:11000"
+    },
+    {
+      "hostname": "omv.cloudless.gr",
+      "service": "http://192.168.1.128:9080",
+      "originRequest": {
+        "connectTimeout": 15,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "files.cloudless.gr",
+      "service": "http://192.168.1.128:3671",
+      "originRequest": {
+        "connectTimeout": 15,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "office.cloudless.gr",
+      "service": "http://192.168.1.128:9980",
+      "originRequest": {
+        "connectTimeout": 15,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "signal.cloudless.gr",
+      "service": "http://192.168.1.128:8090",
+      "originRequest": {
+        "connectTimeout": 15,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "push.cloudless.gr",
+      "service": "http://192.168.1.128:7867",
+      "originRequest": {
+        "connectTimeout": 15,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "auth.cloudless.gr",
+      "service": "http://192.168.1.128:30910",
+      "originRequest": {
+        "connectTimeout": 15,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "nc220.cloudless.gr",
+      "service": "http://192.168.1.42:8080",
+      "originRequest": {
+        "connectTimeout": 15,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "nc220-rec.cloudless.gr",
+      "service": "http://192.168.1.128:8083",
+      "originRequest": {
+        "connectTimeout": 15,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "dlink.cloudless.gr",
+      "service": "http://192.168.1.189:8088",
+      "originRequest": {
+        "connectTimeout": 15,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "hostname": "go2rtc.cloudless.gr",
+      "service": "http://192.168.1.128:1984",
+      "originRequest": {
+        "connectTimeout": 15,
+        "tcpKeepAlive": 30
+      }
+    },
+    {
+      "service": "http_status:404"
+    }
+  ],
+  "warp-routing": {
+    "enabled": false
+  }
+}
