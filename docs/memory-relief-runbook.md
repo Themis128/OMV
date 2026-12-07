@@ -22,7 +22,7 @@ IP (100.74.191.58:6443). kubectl timeouts of 60-90s are normal for the first min
 Load stays high (30+) for 15-30 min while the cronjob backlog drains — that is expected
 churn, not failure. Judge recovery by `free -m` avail climbing, not by load alone.
 
-## Mitigations (all live since 2026-12-06 — canonical record in k3s/monitoring/memory-relief.yaml)
+## Mitigations (all live since 2026-12-06 — canonical record in k3s/monitoring/memory-relief.example.yaml)
 
 1. **Prometheus bounded** — retention 10d→3d, retentionSize 2GB, scrapeInterval 30s→60s,
    memory limit 640Mi. Effect after restart: RSS 550MB → ~177MB.
