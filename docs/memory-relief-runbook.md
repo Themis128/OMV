@@ -158,3 +158,26 @@ restored; do not repoint it elsewhere.
 Corollary: `.github/workflows/configure-cloudflared.yml` only writes the local
 file — it CANNOT change live ingress for this tunnel. If it's ever used for
 routing changes, it needs an API-push step instead of (or after) the file write.
+
+## kube-cleanup-operator — scaled to 0 (2026-12-07)
+
+Symptom seen: `Active job went missing` events for every `monitoring`
+CronJob run (~20s after pod start) + ops-verify job history empty.
+Root cause: `kube-cleanup-operator` (lwolf 0.8.4, ns `kube-cleanup-operator`)
+was (a) deleting completed jobs ~2-3min after finish — far under its
+`--delete-successful-after=15m`/`--delete-failed-after=1h` flags — and
+(b) locked in a ~15s delete/recreate loop on `helm-install-traefik`
+(k3s helm-controller recreates the install job whenever it's absent).
+~4h of continuous job+pod create/delete churn was a measurable share of
+the post-incident load (14→2 within minutes of scale-down).
+
+Fix: scaled to 0; `k3s/maintenance/kube-cleanup-operator.yaml` declares
+`replicas: 0` so manifest-sync preserves it. To re-enable: fix the
+premature-delete bug first (upstream is unmaintained) and give
+helm-install jobs an exclusion — or the traefik loop returns on the
+next chart roll. Its cleanup value on a single-node box is marginal:
+it also reaps failed-job pods that are the only post-mortem evidence.
+
+Related: `cloudflare-tunnel` Deployment in ns `cloudless` (0 replicas)
+is an ad-hoc in-cluster replica of the tunnel — the real cloudflared
+runs as systemd on omv + omv-ha. Left in place; it is dead weight only.

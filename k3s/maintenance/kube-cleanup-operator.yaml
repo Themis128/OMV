@@ -40,7 +40,14 @@ metadata:
   name: kube-cleanup-operator
   namespace: kube-cleanup-operator
 spec:
-  replicas: 1
+  # 2026-12-07: scaled to 0 — operator was in a ~15s delete/recreate loop on
+  # helm-install-traefik (k3s helm-controller recreates, operator deletes) plus
+  # prematurely reaping completed cronjob jobs ~2-3min after finish (well under
+  # its 15m/1h flags) → MissingJob noise + ~4h of apiserver churn; load fell
+  # 14→2 within minutes of scale-down. Declared state carries the diet so
+  # k3s-manifest-sync can't revive it (same pattern as monitoring/grafana).
+  # See docs/memory-relief-runbook.md "kube-cleanup-operator".
+  replicas: 0
   selector:
     matchLabels:
       app: kube-cleanup-operator
