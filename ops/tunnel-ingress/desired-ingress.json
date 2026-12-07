@@ -173,14 +173,6 @@
       }
     },
     {
-      "hostname": "auth.cloudless.gr",
-      "service": "http://192.168.1.128:30910",
-      "originRequest": {
-        "connectTimeout": 15,
-        "tcpKeepAlive": 30
-      }
-    },
-    {
       "hostname": "nc220.cloudless.gr",
       "service": "http://192.168.1.42:8080",
       "originRequest": {

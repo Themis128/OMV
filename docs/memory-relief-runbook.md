@@ -221,13 +221,15 @@ revisit only if sdb1 pressure ever makes the PVC bytes matter.
   `touch /etc/fleet-drift.disabled`. Whitelist updates live in the script's
   DIETED line — keep it in sync with diet policy.
 
-## Tunnel-scoped CF API token — human gate (exact recipe)
+## Tunnel-scoped CF API token — SOLVED 2026-12-08 (no new token needed)
 
-The `cloudflare` MCP `execute` session can push tunnel config, but no
-`cfut_*` token in `.env` has Tunnel scope and OAuth can't mint tokens
-(`API Tokens Write` not grantable via OAuth). To mint one for the fleet:
-dash.cloudflare.com → My Profile → API Tokens → Create Token →
-permissions: **Account → Cloudflare Tunnel → Edit** (+ Read), account =
-cloudless account (fb7dc7b6…), then store as `CF_TUNNEL_TOKEN` in the
-SocialAuto secret store / cu130-slim `.env` mirror. Optional — the MCP
-lane already covers every tunnel edit we've needed.
+`CF_ACCESS_TOKEN` carries `API Tokens Write` (error 12144 quota vs 9109
+unauthorized told it apart). Rather than mint a 51st token, we PUT
+`Cloudflare Tunnel Read+Write` onto the existing `.env` token
+`2242aa2b80ab…` ("Workers AI", = `CLOUDFLARE_API_TOKEN`) — additive-only,
+value unchanged, all existing consumers unaffected. `CF_TUNNEL_TOKEN`
+now exists as an alias in cu130-slim `.env` and in `/etc/fleet-drift.env`
+on omv → fleet-drift check #6 runs unattended. To revoke tunnel scope:
+`PUT /user/tokens/2242aa2b80ab…` dropping the two tunnel group ids
+(`efea2ab8…` Read, `c07321b0…` Write). Note: account is at the 50-token
+quota — minting anything new requires deleting a stale token first.

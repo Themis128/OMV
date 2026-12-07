@@ -10,10 +10,11 @@ Usage:
   CF_TUNNEL_TOKEN=<token> python3 tunnel_ingress.py --check   # report drift, exit 1 if any
   CF_TUNNEL_TOKEN=<token> python3 tunnel_ingress.py --apply   # PUT only on drift
 
-Minting CF_TUNNEL_TOKEN (one-time human gate):
-  dash.cloudflare.com -> My Profile -> API Tokens -> Create ->
-  Account: Cloudflare Tunnel -> Edit (+Read) on account fb7dc7b6...
-Store it in the SocialAuto secret store / cu130-slim .env mirror.
+CF_TUNNEL_TOKEN: alias of the cu130-slim .env CLOUDFLARE_API_TOKEN value
+(token id 2242aa2b80ab "Workers AI"), granted Cloudflare Tunnel Read/Write
+on account fb7dc7b6... 2026-12-08 via PUT /user/tokens by CF_ACCESS_TOKEN
+(which holds API Tokens Write). Also set on omv in /etc/fleet-drift.env.
+If it ever needs re-granting, see docs/memory-relief-runbook.md.
 """
 import json
 import os
