@@ -1,0 +1,54 @@
+OMV Health Check — omv — 2026-12-08 18:47:19 EET
+
+=== OMV engine daemon ===
+  [PASS] openmediavault-engined is running
+
+=== Failed systemd units ===
+  [PASS] no failed units
+
+=== Journal errors (this boot) ===
+  [WARN] 626 error-level journal entries (showing last 10)
+      Dec 08 13:54:39 omv sshd-session[57150]: error: bind [::]:12436: Address already in use
+      Dec 08 13:54:39 omv sshd-session[57150]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12436
+      Dec 08 13:54:54 omv sshd-session[57558]: error: bind [::]:12436: Address already in use
+      Dec 08 13:54:54 omv sshd-session[57558]: error: channel_setup_fwd_listener_tcpip: cannot listen to port: 12436
+      Dec 08 14:00:07 omv sshd-session[58737]: error: mm_reap: preauth child terminated by signal 15
+      Dec 08 14:53:00 omv systemd[1]: Failed to start k3s-state-backup.service - Backup k3s SQLite datastore (state.db) + server config to NAS mount.
+      Dec 08 15:00:28 omv sshd-session[4627]: error: mm_reap: preauth child terminated by signal 15
+      Dec 08 16:10:04 omv sshd-session[61695]: error: mm_reap: preauth child terminated by signal 15
+      Dec 08 17:30:26 omv sshd-session[7873]: error: mm_reap: preauth child terminated by signal 15
+      Dec 08 18:40:06 omv sshd-session[41849]: error: mm_reap: preauth child terminated by signal 15
+
+=== Kernel messages (errors and worse) ===
+  [PASS] no kernel error messages
+
+=== Disk usage ===
+  [PASS] / is 35% full
+  [PASS] /boot/firmware is 15% full
+  [PASS] /srv/dev-disk-by-uuid-a9a5a108-8095-4b7b-8011-716889995cd7 is 54% full
+  [PASS] /srv/dev-disk-by-uuid-fa6231ab-eae7-40ea-a4b6-400f767a89d7 is 63% full
+
+=== Memory ===
+  [PASS] 24% memory available (1971MB / 7954MB)
+
+=== Load average ===
+  [WARN] 5-min load 5.58 (>= 4 cores)
+
+=== Power ===
+  [PASS] no undervoltage or throttling
+
+=== APT repositories ===
+  [PASS] apt update is clean
+  [WARN] 1 package(s) upgradable
+
+=== Logrotate ===
+  [PASS] logrotate configuration is valid
+
+=== Time synchronisation ===
+  [PASS] system clock is NTP-synchronised
+
+=== SMART disk health ===
+  [WARN] smartctl not installed — skipping SMART checks
+
+=== Summary ===
+  12 passed, 4 warnings, 0 failures

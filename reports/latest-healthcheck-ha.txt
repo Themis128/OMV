@@ -1,4 +1,4 @@
-OMV Health Check — OMV-HA — 2026-12-07 19:13:57 EET
+OMV Health Check — OMV-HA — 2026-12-08 18:55:35 EET
 
 === OMV engine daemon ===
   [PASS] OpenMediaVault not installed on this host — skipping OMV checks
@@ -7,40 +7,39 @@ OMV Health Check — OMV-HA — 2026-12-07 19:13:57 EET
   [PASS] no failed units
 
 === Journal errors (this boot) ===
-  [WARN] 82 error-level journal entries (showing last 10)
-      Dec 06 23:37:19 OMV-HA sshd-session[8496]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 06 23:38:19 OMV-HA sshd-session[8953]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 06 23:39:19 OMV-HA sshd-session[9141]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 06 23:40:19 OMV-HA sshd-session[9519]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 06 23:54:19 OMV-HA sshd-session[13446]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 06 23:56:19 OMV-HA sshd-session[14046]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 07 00:59:19 OMV-HA sshd-session[33310]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 07 05:05:35 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
-      Dec 07 13:55:58 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
-      Dec 07 16:11:04 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+  [WARN] 13 error-level journal entries (showing last 10)
+      Dec 08 00:47:55 OMV-HA kernel: [vc_sm_connected_init]: failed to initialize shared memory service
+      Dec 08 00:47:55 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      Dec 08 00:47:55 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      Dec 08 00:47:55 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      Dec 08 00:47:57 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 08 00:47:57 OMV-HA blkmapd[542]: open pipe file /run/rpc_pipefs/nfs/blocklayout failed: No such file or directory
+      Dec 08 00:48:09 OMV-HA wpa_supplicant[708]: nl80211: kernel reports: Registration to specific type not supported
+      Dec 08 00:48:11 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 08 00:49:30 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 08 00:49:44 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
 
 === Kernel messages (errors and worse) ===
-  [WARN] 72 kernel error message(s)
-      [166697.660715] hwmon hwmon1: Undervoltage detected!
-      [184243.024840] hwmon hwmon1: Undervoltage detected!
-      [193077.181301] hwmon hwmon1: Undervoltage detected!
-      [210015.716394] hwmon hwmon1: Undervoltage detected!
-      [210620.524334] hwmon hwmon1: Undervoltage detected!
-      [226714.344834] hwmon hwmon1: Undervoltage detected!
-      [285279.503121] hwmon hwmon1: Undervoltage detected!
-      [310689.318081] hwmon hwmon1: Undervoltage detected!
-      [342512.073460] hwmon hwmon1: Undervoltage detected!
-      [350618.460249] hwmon hwmon1: Undervoltage detected!
+  [WARN] 9 kernel error message(s)
+      [   18.481524] vc_sm_cma_vchi_init: failed to open VCHI service (-22)
+      [   18.481557] [vc_sm_connected_init]: failed to initialize shared memory service
+      [   18.557372] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      [   18.570282] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      [   18.574984] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      [   20.222498] hwmon hwmon1: Undervoltage detected!
+      [   34.334393] hwmon hwmon1: Undervoltage detected!
+      [   60.542310] hwmon hwmon1: Undervoltage detected!
+      [   74.654407] hwmon hwmon1: Undervoltage detected!
 
 === Disk usage ===
   [PASS] / is 58% full
   [PASS] /boot/firmware is 14% full
 
 === Memory ===
-  [PASS] 35% memory available (337MB / 954MB)
+  [PASS] 38% memory available (368MB / 954MB)
 
 === Load average ===
-  [PASS] 5-min load 0.27 (4 cores)
+  [PASS] 5-min load 0.03 (4 cores)
 
 === Power ===
   [WARN] under-voltage has occurred since boot (get_throttled=0x50000)

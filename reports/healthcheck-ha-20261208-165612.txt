@@ -1,0 +1,62 @@
+OMV Health Check — OMV-HA — 2026-12-08 18:55:35 EET
+
+=== OMV engine daemon ===
+  [PASS] OpenMediaVault not installed on this host — skipping OMV checks
+
+=== Failed systemd units ===
+  [PASS] no failed units
+
+=== Journal errors (this boot) ===
+  [WARN] 13 error-level journal entries (showing last 10)
+      Dec 08 00:47:55 OMV-HA kernel: [vc_sm_connected_init]: failed to initialize shared memory service
+      Dec 08 00:47:55 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      Dec 08 00:47:55 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      Dec 08 00:47:55 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      Dec 08 00:47:57 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 08 00:47:57 OMV-HA blkmapd[542]: open pipe file /run/rpc_pipefs/nfs/blocklayout failed: No such file or directory
+      Dec 08 00:48:09 OMV-HA wpa_supplicant[708]: nl80211: kernel reports: Registration to specific type not supported
+      Dec 08 00:48:11 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 08 00:49:30 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 08 00:49:44 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+
+=== Kernel messages (errors and worse) ===
+  [WARN] 9 kernel error message(s)
+      [   18.481524] vc_sm_cma_vchi_init: failed to open VCHI service (-22)
+      [   18.481557] [vc_sm_connected_init]: failed to initialize shared memory service
+      [   18.557372] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      [   18.570282] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      [   18.574984] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      [   20.222498] hwmon hwmon1: Undervoltage detected!
+      [   34.334393] hwmon hwmon1: Undervoltage detected!
+      [   60.542310] hwmon hwmon1: Undervoltage detected!
+      [   74.654407] hwmon hwmon1: Undervoltage detected!
+
+=== Disk usage ===
+  [PASS] / is 58% full
+  [PASS] /boot/firmware is 14% full
+
+=== Memory ===
+  [PASS] 38% memory available (368MB / 954MB)
+
+=== Load average ===
+  [PASS] 5-min load 0.03 (4 cores)
+
+=== Power ===
+  [WARN] under-voltage has occurred since boot (get_throttled=0x50000)
+  [WARN] throttling has occurred since boot (get_throttled=0x50000)
+
+=== APT repositories ===
+  [PASS] apt update is clean
+  [PASS] all packages up to date
+
+=== Logrotate ===
+  [PASS] logrotate configuration is valid
+
+=== Time synchronisation ===
+  [PASS] system clock is NTP-synchronised
+
+=== SMART disk health ===
+  [WARN] smartctl not installed — skipping SMART checks
+
+=== Summary ===
+  10 passed, 5 warnings, 0 failures
