@@ -1,0 +1,56 @@
+OMV Health Check — omv — 2026-12-09 21:00:45 EET
+
+=== OMV engine daemon ===
+  [PASS] openmediavault-engined is running
+
+=== Failed systemd units ===
+  [PASS] no failed units
+
+=== Journal errors (this boot) ===
+  [WARN] 1278 error-level journal entries (showing last 10)
+      Dec 09 15:02:07 omv kernel: Memory cgroup out of memory: Killed process 54253 (loki) total-vm:2110552kB, anon-rss:257772kB, file-rss:124kB, shmem-rss:0kB, UID:10001 pgtables:1840kB oom_score_adj:992
+      Dec 09 15:02:07 omv kernel: Memory cgroup out of memory: Killed process 44235 (loki) total-vm:2110552kB, anon-rss:257772kB, file-rss:124kB, shmem-rss:0kB, UID:10001 pgtables:1840kB oom_score_adj:992
+      Dec 09 15:20:21 omv sshd-session[63859]: error: mm_reap: preauth child terminated by signal 15
+      Dec 09 16:30:26 omv sshd-session[11658]: error: mm_reap: preauth child terminated by signal 15
+      Dec 09 18:20:07 omv sshd-session[25681]: error: mm_reap: preauth child terminated by signal 15
+      Dec 09 19:20:07 omv sshd-session[54013]: error: mm_reap: preauth child terminated by signal 15
+      Dec 09 19:23:16 omv systemd[1]: Failed to start k3s-state-backup.service - Backup k3s SQLite datastore (state.db) + server config to NAS mount.
+      Dec 09 20:40:13 omv kernel: Memory cgroup out of memory: Killed process 18231 (promtail) total-vm:3855552kB, anon-rss:61804kB, file-rss:4kB, shmem-rss:0kB, UID:0 pgtables:760kB oom_score_adj:996
+      Dec 09 20:40:13 omv kernel: Memory cgroup out of memory: Killed process 18231 (promtail) total-vm:3855552kB, anon-rss:61804kB, file-rss:4kB, shmem-rss:0kB, UID:0 pgtables:760kB oom_score_adj:996
+      Dec 09 20:40:27 omv sshd-session[47345]: error: mm_reap: preauth child terminated by signal 15
+
+=== Kernel messages (errors and worse) ===
+  [WARN] 2 kernel error message(s)
+      [157904.029041] Memory cgroup out of memory: Killed process 18231 (promtail) total-vm:3855552kB, anon-rss:61804kB, file-rss:4kB, shmem-rss:0kB, UID:0 pgtables:760kB oom_score_adj:996
+      [157904.029833] Memory cgroup out of memory: Killed process 18231 (promtail) total-vm:3855552kB, anon-rss:61804kB, file-rss:4kB, shmem-rss:0kB, UID:0 pgtables:760kB oom_score_adj:996
+
+=== Disk usage ===
+  [PASS] / is 35% full
+  [PASS] /boot/firmware is 15% full
+  [PASS] /srv/dev-disk-by-uuid-a9a5a108-8095-4b7b-8011-716889995cd7 is 54% full
+  [PASS] /srv/dev-disk-by-uuid-fa6231ab-eae7-40ea-a4b6-400f767a89d7 is 64% full
+
+=== Memory ===
+  [PASS] 20% memory available (1606MB / 7954MB)
+
+=== Load average ===
+  [FAIL] 5-min load 8.30 (>= 2x 4 cores)
+
+=== Power ===
+  [PASS] no undervoltage or throttling
+
+=== APT repositories ===
+  [PASS] apt update is clean
+  [WARN] 17 package(s) upgradable
+
+=== Logrotate ===
+  [PASS] logrotate configuration is valid
+
+=== Time synchronisation ===
+  [PASS] system clock is NTP-synchronised
+
+=== SMART disk health ===
+  [WARN] smartctl not installed — skipping SMART checks
+
+=== Summary ===
+  11 passed, 4 warnings, 1 failures

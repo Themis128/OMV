@@ -1,4 +1,4 @@
-OMV Health Check — OMV-HA — 2026-12-08 18:55:35 EET
+OMV Health Check — OMV-HA — 2026-12-09 21:15:43 EET
 
 === OMV engine daemon ===
   [PASS] OpenMediaVault not installed on this host — skipping OMV checks
@@ -7,17 +7,17 @@ OMV Health Check — OMV-HA — 2026-12-08 18:55:35 EET
   [PASS] no failed units
 
 === Journal errors (this boot) ===
-  [WARN] 13 error-level journal entries (showing last 10)
-      Dec 08 00:47:55 OMV-HA kernel: [vc_sm_connected_init]: failed to initialize shared memory service
-      Dec 08 00:47:55 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
-      Dec 08 00:47:55 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
-      Dec 08 00:47:55 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+  [WARN] 17 error-level journal entries (showing last 10)
       Dec 08 00:47:57 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
       Dec 08 00:47:57 OMV-HA blkmapd[542]: open pipe file /run/rpc_pipefs/nfs/blocklayout failed: No such file or directory
       Dec 08 00:48:09 OMV-HA wpa_supplicant[708]: nl80211: kernel reports: Registration to specific type not supported
       Dec 08 00:48:11 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
       Dec 08 00:49:30 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
       Dec 08 00:49:44 OMV-HA kernel: hwmon hwmon1: Undervoltage detected!
+      Dec 08 20:46:19 OMV-HA sshd-session[17634]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 08 23:18:21 OMV-HA sshd-session[27587]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 09 03:24:19 OMV-HA sshd-session[43157]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 09 12:40:19 OMV-HA sshd-session[16081]: error: kex_exchange_identification: read: Connection reset by peer
 
 === Kernel messages (errors and worse) ===
   [WARN] 9 kernel error message(s)
@@ -36,10 +36,10 @@ OMV Health Check — OMV-HA — 2026-12-08 18:55:35 EET
   [PASS] /boot/firmware is 14% full
 
 === Memory ===
-  [PASS] 38% memory available (368MB / 954MB)
+  [PASS] 40% memory available (388MB / 954MB)
 
 === Load average ===
-  [PASS] 5-min load 0.03 (4 cores)
+  [PASS] 5-min load 0.05 (4 cores)
 
 === Power ===
   [WARN] under-voltage has occurred since boot (get_throttled=0x50000)
@@ -47,7 +47,7 @@ OMV Health Check — OMV-HA — 2026-12-08 18:55:35 EET
 
 === APT repositories ===
   [PASS] apt update is clean
-  [PASS] all packages up to date
+  [WARN] 15 package(s) upgradable
 
 === Logrotate ===
   [PASS] logrotate configuration is valid
@@ -59,4 +59,4 @@ OMV Health Check — OMV-HA — 2026-12-08 18:55:35 EET
   [WARN] smartctl not installed — skipping SMART checks
 
 === Summary ===
-  10 passed, 5 warnings, 0 failures
+  9 passed, 6 warnings, 0 failures
