@@ -13,7 +13,7 @@ env:
 
 jobs:
   ping:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, OMV]
     steps:
       - uses: actions/checkout@v4
 

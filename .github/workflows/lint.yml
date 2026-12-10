@@ -11,7 +11,7 @@ env:
 jobs:
   yaml:
     name: yamllint + kubeconform
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, OMV]
     steps:
       - uses: actions/checkout@v4
 
@@ -38,7 +38,7 @@ jobs:
 
   kustomize:
     name: kustomize build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, OMV]
     steps:
       - uses: actions/checkout@v4
       - name: install kustomize
@@ -52,7 +52,7 @@ jobs:
 
   shell:
     name: shellcheck
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, OMV]
     steps:
       - uses: actions/checkout@v4
       - name: shellcheck
@@ -63,7 +63,7 @@ jobs:
 
   js:
     name: node syntax
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, OMV]
     steps:
       - uses: actions/checkout@v4
       # Syntax-only check — catches committed merge-conflict markers and

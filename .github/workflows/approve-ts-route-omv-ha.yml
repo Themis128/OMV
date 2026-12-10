@@ -15,7 +15,7 @@ env:
 
 jobs:
   approve:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, OMV]
     steps:
       - name: Mint OAuth access token
         id: token

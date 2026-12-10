@@ -28,7 +28,7 @@ env:
 
 jobs:
   set-variable:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, OMV]
     steps:
       - name: Create or update repo variable
         env:

@@ -47,7 +47,7 @@ env:
 
 jobs:
   setup:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, OMV]
     steps:
       - name: Install PyNaCl
         run: pip install --quiet PyNaCl requests
