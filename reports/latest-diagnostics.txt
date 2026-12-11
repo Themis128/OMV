@@ -1,24 +1,21 @@
-omv-report diagnostics — 2026-12-10T20:56:32Z
+omv-report diagnostics — 2026-12-11T22:02:31Z
 
-Tailscale step outcome : failure
+Tailscale step outcome : success
 OMV_SSH_KEY secret     : present
 omv tailnet host       : 100.74.191.58
 omv-ha LAN host        : 192.168.1.130
 
 ## tailscale status
 Warning: client version "1.104.4-t938213198-gd38c96d6a" != tailscaled server version "1.106.4-t88274021a-g0d21e28df"
-100.100.186.88  wsl-ubuntu2404-1        Themis128@      linux    -                                                                                
-100.126.143.16  box1                    tagged-devices  linux    offline, last seen 5d ago                                                        
-100.84.31.85    galaxy-s22              Themis128@      android  active; direct 192.168.1.77:54310, tx 2332186 rx 11964892                        
-100.74.191.58   github-omv              tagged-devices  linux    active; offers exit node; direct 192.168.1.128:41641, tx 130750318 rx 155094540  
-100.65.100.39   grokbot-box-1           Themis128@      linux    offline, last seen 1d ago                                                        
-100.99.123.103  grokbot-user-249203278  Themis128@      linux    -                                                                                
-100.110.250.58  ingress-0               tagged-devices  linux    -                                                                                
-100.93.92.77    k3s-subnet-router-0     tagged-devices  linux    -                                                                                
-100.125.4.49    kube-0                  tagged-devices  linux    -                                                                                
-100.83.120.93   office-1-win-exitnode   Themis128@      windows  idle; offers exit node, tx 209252 rx 4121020                                     
-100.95.117.84   omv-ha                  tagged-devices  linux    idle; offers exit node                                                           
-100.85.166.50   tailscale-operator      tagged-devices  linux    -                                                                                
+100.96.6.59     omv-report-ci           omv-report-ci.tail4ecae1.ts.net  linux    -                          
+100.84.31.85    galaxy-s22              Themis128@                       android  -                          
+100.74.191.58   github-omv              tagged-devices                   linux    -                          
+100.65.100.39   grokbot-box-1           Themis128@                       linux    offline, last seen 2d ago  
+100.99.123.103  grokbot-user-249203278  Themis128@                       linux    -                          
+100.83.120.93   office-1-win-exitnode   Themis128@                       windows  offline, last seen 6m ago  
+100.95.117.84   omv-ha                  tagged-devices                   linux    -                          
+100.85.166.50   tailscale-operator      tagged-devices                   linux    -                          
+100.100.186.88  wsl-ubuntu2404-1        Themis128@                       linux    offline, last seen 1d ago  
 
 ## OMV_SSH_KEY structure (no key material printed)
 line count : 8

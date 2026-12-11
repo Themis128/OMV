@@ -1,4 +1,4 @@
-OMV Health Check — OMV-HA — 2026-12-10 23:03:52 EET
+OMV Health Check — OMV-HA — 2026-12-12 00:10:15 EET
 
 === OMV engine daemon ===
   [PASS] OpenMediaVault not installed on this host — skipping OMV checks
@@ -7,17 +7,17 @@ OMV Health Check — OMV-HA — 2026-12-10 23:03:52 EET
   [PASS] no failed units
 
 === Journal errors (this boot) ===
-  [WARN] 24 error-level journal entries (showing last 10)
-      Dec 08 23:18:21 OMV-HA sshd-session[27587]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 09 03:24:19 OMV-HA sshd-session[43157]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 09 12:40:19 OMV-HA sshd-session[16081]: error: kex_exchange_identification: read: Connection reset by peer
-      Dec 10 00:42:55 OMV-HA sshd-session[64323]: fatal: ssh_packet_send_debug: send DEBUG: Connection reset by peer
-      Dec 10 05:47:34 OMV-HA NetworkManager[594]: <error> [1796874454.2197] device (wlan0): Couldn't initialize supplicant interface: Name owner lost
-      Dec 10 05:47:44 OMV-HA wpa_supplicant[20879]: nl80211: kernel reports: Registration to specific type not supported
+  [WARN] 14 error-level journal entries (showing last 10)
       Dec 10 05:47:56 OMV-HA systemd-udevd[338]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 GOTO="alsa_restore_std" has no matching label, ignoring.
       Dec 10 05:47:56 OMV-HA systemd-udevd[338]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.
       Dec 10 12:44:15 OMV-HA sshd-session[53772]: error: kex_exchange_identification: read: Connection reset by peer
       Dec 10 20:37:06 OMV-HA sshd-session[20733]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 11 01:17:21 OMV-HA sshd-session[38985]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 11 01:37:10 OMV-HA sshd-session[40219]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 11 02:48:19 OMV-HA sshd-session[45102]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 11 03:09:19 OMV-HA sshd-session[46435]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 11 18:00:19 OMV-HA sshd-session[43708]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 11 19:50:39 OMV-HA dovecot[54579]: imap(tbaltzakis@cloudless.gr)<50902><0VZkVF9ibOnAqAEX>: Error: maildir: stat(/var/mail/vhosts/cloudless.gr/tbaltzakis/.dovecot.sieve/tmp) failed: Not a directory
 
 === Kernel messages (errors and worse) ===
   [WARN] 9 kernel error message(s)
@@ -36,10 +36,10 @@ OMV Health Check — OMV-HA — 2026-12-10 23:03:52 EET
   [PASS] /boot/firmware is 14% full
 
 === Memory ===
-  [PASS] 41% memory available (395MB / 954MB)
+  [PASS] 44% memory available (420MB / 954MB)
 
 === Load average ===
-  [PASS] 5-min load 0.11 (4 cores)
+  [PASS] 5-min load 0.31 (4 cores)
 
 === Power ===
   [WARN] under-voltage has occurred since boot (get_throttled=0x50000)
@@ -47,7 +47,7 @@ OMV Health Check — OMV-HA — 2026-12-10 23:03:52 EET
 
 === APT repositories ===
   [PASS] apt update is clean
-  [WARN] 7 package(s) upgradable
+  [WARN] 5 package(s) upgradable
 
 === Logrotate ===
   [PASS] logrotate configuration is valid
