@@ -1,4 +1,4 @@
-omv-report diagnostics — 2026-12-13T12:10:10Z
+omv-report diagnostics — 2026-12-13T12:21:49Z
 
 Tailscale step outcome : success
 OMV_SSH_KEY secret     : present
@@ -6,7 +6,7 @@ omv tailnet host       : 100.74.191.58
 omv-ha LAN host        : 192.168.1.130
 
 ## tailscale status
-100.115.74.119  omv-report-ci           omv-report-ci.tail4ecae1.ts.net  linux    -                          
+100.123.192.79  omv-report-ci           omv-report-ci.tail4ecae1.ts.net  linux    -                          
 100.84.31.85    galaxy-s22              Themis128@                       android  -                          
 100.74.191.58   github-omv              tagged-devices                   linux    -                          
 100.65.100.39   grokbot-box-1           Themis128@                       linux    offline, last seen 3h ago  
@@ -19,11 +19,13 @@ omv-ha LAN host        : 192.168.1.130
 ## OMV_SSH_KEY structure (no key material printed)
 line count : 8
 header     : BEGIN private-key header OK
-parse test : INVALID — ssh-keygen could not load the key
+parse test : valid — ssh-keygen loaded the key
 
 ## omv SSH connectivity test (tbaltzakis@100.74.191.58)
-/runner/_work/_temp/53c31abc-7d25-4dcb-a4a7-03e1fdb3b830.sh: line 60: ssh: command not found
-(omv ssh exit code: 127)
+Warning: Permanently added '100.74.191.58' (ED25519) to the list of known hosts.
+SSH-OK on omv
+(omv ssh exit code: 0)
 
 ## omv-ha collection (omv -> tbaltzakis@192.168.1.130)
-skipped — omv itself was unreachable
+HA-SSH-OK
+(omv-ha ssh exit code: 0)
