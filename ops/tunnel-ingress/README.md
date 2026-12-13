@@ -25,6 +25,6 @@ Also runs hourly (check-only) from `ops/fleet-drift` when the token is in
 ## Editing policy
 
 Edit `desired-ingress.json` for routing changes (e.g. restoring
-auth.cloudless.gr when authentik returns), commit, then `--apply`.
+auth.cloudless.gr), commit, then `--apply`.
 Keep the local `/etc/cloudflared/config.yml` files in rough sync for
 operator reference only — they are NOT the live config.

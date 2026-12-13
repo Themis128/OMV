@@ -38,21 +38,6 @@ churn, not failure. Judge recovery by `free -m` avail climbing, not by load alon
    (orphan; public Grafana is kube-prom-grafana on NodePort 30850) and
    `deploy/promtail` (DaemonSet already ships logs). Reversible.
 
-## authentik (namespace authentik) — SSO/forward-auth for the fleet
-
-**Load-bearing — do NOT retire.** The embedded outpost proxies forward-auth
-for ~10+ `*.cloudless.gr` services (mautic, jupyter, alertmanager, cadvisor,
-env, omv, n8n-sandbox, novnc, …). ~1.1Gi total (server+worker+pg+redis).
-
-2026-12-06 fixes (all live, helm-managed namespace — not in this repo):
-- `AUTHENTIK_WEB__WORKERS=1` env on `deploy/authentik-server` — maintainer-
-  endorsed idle-RAM reduction (goauthentik/authentik#17869; default 2).
-- **Probe flap root cause**: readiness/liveness `timeoutSeconds: 1` killed the
-  pod during slow boots under load (70+ restarts). Now `timeoutSeconds: 10`,
-  readiness `initialDelaySeconds: 120`/`failureThreshold: 5`, liveness
-  `initialDelaySeconds: 180`/`failureThreshold: 5`. Boot takes ~8min on this
-  box — the old probes could never survive it. Re-apply after any helm
-  upgrade of the authentik release.
 
 ## AppFlowy (namespace appflowy) — PRODUCTION LOAD-BEARING, do NOT scale to 0
 
@@ -139,7 +124,7 @@ The `cloudless` tunnel (e977a490-58c5-4fdb-9155-86832e3e636a) loads its ingress
 from the **Cloudflare-pushed remote config** (`Updated to new configuration
 version=N` in `journalctl -u cloudflared`), NOT from `/etc/cloudflared/config.yml`
 on omv or omv-ha. Editing local files does nothing to routing — both daemons were
-serving v287 which still pointed `omv`/`files`/`auth` at the dead authentik
+serving v287 which still pointed `omv`/`files`/`auth` at the dead SSO
 NodePort `:30910`, while a stale parallel-session fix only lived in the local
 file and got wiped the moment the daemon reloaded remote config.
 
@@ -152,8 +137,8 @@ PUT tunnel configurations. Fallback: Zero Trust dashboard → Networks → Tunne
 
 Applied v288: `omv.cloudless.gr` → `http://192.168.1.128:9080` (host nginx),
 `files.cloudless.gr` → `http://192.168.1.128:3671` (fb_forward → filebrowser).
-`auth.cloudless.gr` intentionally left at `:30910` — 502s until authentik is
-restored; do not repoint it elsewhere.
+`auth.cloudless.gr` intentionally left at `:30910` — 502s; do not repoint it
+elsewhere.
 
 Corollary: `.github/workflows/configure-cloudflared.yml` only writes the local
 file — it CANNOT change live ingress for this tunnel. If it's ever used for
@@ -185,21 +170,6 @@ Related: `cloudflare-tunnel` Deployment in ns `cloudless` (0 replicas)
 is an ad-hoc in-cluster replica of the tunnel — the real cloudflared
 runs as systemd on omv + omv-ha. Left in place; it is dead weight only.
 
-## authentik — frozen at 0 (evidence-based verdict, 2026-12-07)
-
-authentik has **zero live consumers**, verified end-to-end:
-- CF Access account has exactly one IdP — One-time PIN; no Access
-  application references authentik (the only authentik-tagged app is its
-  own admin route `auth.cloudless.gr/if/admin`).
-- omv/files tunnel routes repointed off its `:30910` NodePort (v288).
-- No repo, `.env`, or pod-env reference to `auth.cloudless.gr` anywhere.
-- ~3h at 0 replicas with zero impact observed.
-
-Decision: **keep frozen at 0** — captures ~940MB of relief while remaining
-revivable in minutes. Full retirement (namespace + PVC deletion) only buys
-PVC disk space and forfeits a configured IdP (users/outposts/providers);
-revisit only if sdb1 pressure ever makes the PVC bytes matter.
-`auth.cloudless.gr` staying 502 is honest state.
 
 ## "Dead" tunnel routes that aren't (verified 2026-12-07)
 

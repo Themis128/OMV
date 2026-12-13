@@ -1,7 +1,6 @@
 # OMV memory crisis — final state 2026-12-07
 
 ## Resolution state
-- authentik FULL suite at 0 replicas (server/worker/redis/postgres) — the stuck server replica eventually scaled. De-facto retired; user decision pending but the bypass router already routes around it (see tunnel-dashboard-managed-truth memory).
 - loki at 0. xtrabackup schedule `45 */6 * * *` verified stuck.
 - Memory avail recovered to ~1335MB stable; load drained from 41 to single digits.
 - omv.cloudless.gr + files.cloudless.gr publicly 200 via the nginx host-router bypass.
@@ -11,7 +10,7 @@ The tunnel is NOT the problem. Backends answer HTTP 404 at application level on 
 
 ## Standing human gates
 1. CF API tokens ALL dead (401) — rotate in dashboard; zero CF automation works until then.
-2. Structural memory decision: authentik permanent retirement (~900MB) recommended — it was crashlooping hours before the crisis and is now bypassed anyway.
+2. Structural memory decision: permanent retirement of the uncompleted SSO stack (~900MB) recommended — it was crashlooping hours before the crisis and is bypassed anyway.
 3. Meta backup-codes rotation — tooling ready (ig_backup_codes.py + vault lane), phone ADB drive keeps hitting phone-state issues; manual rotation is 2 min in IG app.
 
 ## Verification commands
