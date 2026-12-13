@@ -1,0 +1,21 @@
+omv-report diagnostics — 2026-12-13T11:24:04Z
+
+Tailscale step outcome : failure
+OMV_SSH_KEY secret     : present
+omv tailnet host       : 100.74.191.58
+omv-ha LAN host        : 192.168.1.130
+
+## tailscale status
+/runner/_work/_temp/e8e6464f-4fb9-4da3-83d4-06eb99bf94fb.sh: line 27: tailscale: command not found
+
+## OMV_SSH_KEY structure (no key material printed)
+line count : 8
+header     : BEGIN private-key header OK
+parse test : INVALID — ssh-keygen could not load the key
+
+## omv SSH connectivity test (tbaltzakis@100.74.191.58)
+/runner/_work/_temp/e8e6464f-4fb9-4da3-83d4-06eb99bf94fb.sh: line 60: ssh: command not found
+(omv ssh exit code: 127)
+
+## omv-ha collection (omv -> tbaltzakis@192.168.1.130)
+skipped — omv itself was unreachable
