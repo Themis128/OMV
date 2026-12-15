@@ -60,6 +60,9 @@ jobs:
 
       - name: Connect to Tailscale
         id: tailscale
+        # Non-fatal by design: collect runs if: always() and the runner lives
+        # on omv, so SSH still works when tailscaled cannot start here.
+        continue-on-error: true
         uses: tailscale/github-action@v4
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
