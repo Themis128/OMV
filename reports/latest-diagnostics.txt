@@ -1,4 +1,4 @@
-omv-report diagnostics — 2026-12-15T08:57:35Z
+omv-report diagnostics — 2026-12-15T12:49:26Z
 
 Tailscale step outcome : failure
 OMV_SSH_KEY secret     : present
