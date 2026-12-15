@@ -1,4 +1,4 @@
-OMV Health Check — omv — 2026-12-13 14:21:51 EET
+OMV Health Check — omv — 2026-12-15 07:28:21 EET
 
 === OMV engine daemon ===
   [PASS] openmediavault-engined is running
@@ -7,17 +7,17 @@ OMV Health Check — omv — 2026-12-13 14:21:51 EET
   [PASS] no failed units
 
 === Journal errors (this boot) ===
-  [WARN] 3062 error-level journal entries (showing last 10)
-      Dec 13 08:40:06 omv sshd-session[14781]: error: mm_reap: preauth child terminated by signal 15
-      Dec 13 08:50:20 omv sshd-session[33714]: error: mm_reap: preauth child terminated by signal 15
-      Dec 13 09:00:22 omv sshd-session[55673]: error: mm_reap: preauth child terminated by signal 15
-      Dec 13 09:20:32 omv sshd-session[12236]: error: mm_reap: preauth child terminated by signal 15
-      Dec 13 09:50:19 omv sshd-session[55072]: error: mm_reap: preauth child terminated by signal 15
-      Dec 13 10:50:24 omv sshd-session[47487]: error: mm_reap: preauth child terminated by signal 15
-      Dec 13 11:00:55 omv sshd-session[51558]: error: mm_reap: preauth child terminated by signal 15
-      Dec 13 11:30:25 omv sshd-session[7784]: error: mm_reap: preauth child terminated by signal 15
-      Dec 13 11:50:20 omv sshd-session[3208]: error: mm_reap: preauth child terminated by signal 15
-      Dec 13 14:14:14 omv systemd[1]: Failed to start safedeploy-watchdog.service - SafeDeploy watchdog — polls cloudless.gr health, notifies and auto-rolls-back on failure.
+  [WARN] 596 error-level journal entries (showing last 10)
+      Dec 14 12:40:05 omv sshd-session[29598]: error: mm_reap: preauth child terminated by signal 15
+      Dec 14 13:50:05 omv sshd-session[13162]: error: mm_reap: preauth child terminated by signal 15
+      Dec 14 13:56:04 omv monit[1254]: 'k3s' process PID changed from 1325 to 42862
+      Dec 14 15:00:08 omv sshd-session[29160]: error: mm_reap: preauth child terminated by signal 15
+      Dec 14 17:20:26 omv sshd-session[56114]: error: mm_reap: preauth child terminated by signal 15
+      Dec 14 19:24:35 omv systemd[1]: Failed to start pi-release-pull.service - Pull cloudless.gr standalone release from R2 (load-guarded).
+      Dec 14 19:48:23 omv sshd-session[8793]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 14 20:17:32 omv sshd-session[4313]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 14 20:20:07 omv sshd-session[25713]: error: mm_reap: preauth child terminated by signal 15
+      Dec 15 05:46:16 omv wpa_supplicant[966]: nl80211: kernel reports: Registration to specific type not supported
 
 === Kernel messages (errors and worse) ===
   [PASS] no kernel error messages
@@ -26,13 +26,13 @@ OMV Health Check — omv — 2026-12-13 14:21:51 EET
   [PASS] / is 50% full
   [PASS] /boot/firmware is 15% full
   [PASS] /srv/dev-disk-by-uuid-a9a5a108-8095-4b7b-8011-716889995cd7 is 54% full
-  [PASS] /srv/dev-disk-by-uuid-fa6231ab-eae7-40ea-a4b6-400f767a89d7 is 62% full
+  [PASS] /srv/dev-disk-by-uuid-fa6231ab-eae7-40ea-a4b6-400f767a89d7 is 66% full
 
 === Memory ===
-  [WARN] 17% memory available (1401MB / 7954MB)
+  [WARN] 16% memory available (1308MB / 7954MB)
 
 === Load average ===
-  [PASS] 5-min load 2.27 (4 cores)
+  [PASS] 5-min load 2.67 (4 cores)
 
 === Power ===
   [PASS] no undervoltage or throttling

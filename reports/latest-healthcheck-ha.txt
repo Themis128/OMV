@@ -1,4 +1,4 @@
-OMV Health Check — OMV-HA — 2026-12-13 14:28:44 EET
+OMV Health Check — OMV-HA — 2026-12-15 07:37:35 EET
 
 === OMV engine daemon ===
   [PASS] OpenMediaVault not installed on this host — skipping OMV checks
@@ -7,16 +7,10 @@ OMV Health Check — OMV-HA — 2026-12-13 14:28:44 EET
   [PASS] no failed units
 
 === Journal errors (this boot) ===
-  [WARN] 9 error-level journal entries
-      Dec 12 21:26:45 OMV-HA systemd-udevd[333]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 GOTO="alsa_restore_std" has no matching label, ignoring.
-      Dec 12 21:26:45 OMV-HA systemd-udevd[333]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.
-      Dec 12 21:26:46 OMV-HA kernel: vc_sm_cma_vchi_init: failed to open VCHI service (-22)
-      Dec 12 21:26:46 OMV-HA kernel: [vc_sm_connected_init]: failed to initialize shared memory service
-      Dec 12 21:26:46 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
-      Dec 12 21:26:46 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
-      Dec 12 21:26:46 OMV-HA kernel: bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
-      Dec 12 21:26:48 OMV-HA blkmapd[537]: open pipe file /run/rpc_pipefs/nfs/blocklayout failed: No such file or directory
-      Dec 12 21:27:00 OMV-HA wpa_supplicant[704]: nl80211: kernel reports: Registration to specific type not supported
+  [WARN] 3 error-level journal entries
+      Dec 13 19:02:12 OMV-HA sudo[23491]: tbaltzakis : unknown user omv ; PWD=/home/tbaltzakis ; USER=omv ;
+      Dec 13 22:47:33 OMV-HA sshd-session[38061]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 14 04:03:30 OMV-HA sshd-session[58628]: error: kex_exchange_identification: read: Connection reset by peer
 
 === Kernel messages (errors and worse) ===
   [WARN] 5 kernel error message(s)
@@ -31,17 +25,17 @@ OMV Health Check — OMV-HA — 2026-12-13 14:28:44 EET
   [PASS] /boot/firmware is 14% full
 
 === Memory ===
-  [PASS] 37% memory available (353MB / 954MB)
+  [PASS] 41% memory available (395MB / 954MB)
 
 === Load average ===
-  [PASS] 5-min load 0.08 (4 cores)
+  [PASS] 5-min load 0.11 (4 cores)
 
 === Power ===
   [PASS] no undervoltage or throttling
 
 === APT repositories ===
   [PASS] apt update is clean
-  [PASS] all packages up to date
+  [WARN] 4 package(s) upgradable
 
 === Logrotate ===
   [PASS] logrotate configuration is valid
@@ -53,4 +47,4 @@ OMV Health Check — OMV-HA — 2026-12-13 14:28:44 EET
   [WARN] smartctl not installed — skipping SMART checks
 
 === Summary ===
-  11 passed, 3 warnings, 0 failures
+  10 passed, 4 warnings, 0 failures
