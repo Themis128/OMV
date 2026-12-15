@@ -17,7 +17,8 @@ jobs:
 
       - name: yamllint
         run: |
-          pip install --quiet yamllint
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq yamllint
           yamllint -d '{extends: relaxed, rules: {line-length: {max: 200}, indentation: {indent-sequences: consistent}}}' .
 
       - name: kubeconform (validate manifests against k8s schemas)
@@ -69,5 +70,9 @@ jobs:
       # Syntax-only check — catches committed merge-conflict markers and
       # parse errors in the synthetic-monitoring suite (the lint suite
       # otherwise never executes or parses run.js).
+      - name: install nodejs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq nodejs
       - name: node --check
         run: node --check test/playwright/run.js
