@@ -29,4 +29,10 @@ runs:
         ts=$(date -u '+%Y-%m-%d %H:%M UTC')
         body="${icon} **${WF}** — ${STATUS}"$'\n'"Triggered: \`${EVENT}\` → \`${REF}\`"$'\n'"Run: ${RUN_URL}"$'\n'"At: ${ts}"
         [ -n "$DETAIL" ] && body="${body}"$'\n'"${DETAIL}"
-        gh api "repos/${{ github.repository }}/issues/66/comments" -f body="$body"
+        payload=$(python3 -c 'import json,sys; print(json.dumps({"body": sys.argv[1]}))' "$body")
+        curl -sfS -X POST \
+          -H "Authorization: Bearer ${GH_TOKEN}" \
+          -H "Accept: application/vnd.github+json" \
+          -H "X-GitHub-Api-Version: 2022-11-28" \
+          "${{ github.api_url }}/repos/${{ github.repository }}/issues/66/comments" \
+          -d "$payload"
