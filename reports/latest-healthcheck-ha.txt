@@ -1,4 +1,4 @@
-OMV Health Check — OMV-HA — 2026-12-15 07:37:35 EET
+OMV Health Check — OMV-HA — 2026-12-15 11:07:40 EET
 
 === OMV engine daemon ===
   [PASS] OpenMediaVault not installed on this host — skipping OMV checks
@@ -25,10 +25,10 @@ OMV Health Check — OMV-HA — 2026-12-15 07:37:35 EET
   [PASS] /boot/firmware is 14% full
 
 === Memory ===
-  [PASS] 41% memory available (395MB / 954MB)
+  [PASS] 42% memory available (403MB / 954MB)
 
 === Load average ===
-  [PASS] 5-min load 0.11 (4 cores)
+  [PASS] 5-min load 0.13 (4 cores)
 
 === Power ===
   [PASS] no undervoltage or throttling
