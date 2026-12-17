@@ -1,0 +1,1 @@
+{"uid": "dg7l4i32vpy4gc", "name": "telegram-ops", "type": "telegram", "settings": {"chatid": "7017840434", "message": "{{ range .Alerts }}{{ .Status | toUpper }} {{ .Labels.alertname }} ({{ .Labels.severity }})\n{{ .Annotations.summary }}\n{{ end }}", "parse_mode": "HTML"}, "disableResolveMessage": false, "provenance": "api"}
