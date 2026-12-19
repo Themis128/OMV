@@ -1,4 +1,4 @@
-OMV Health Check — OMV-HA — 2026-12-18 07:29:52 EET
+OMV Health Check — OMV-HA — 2026-12-19 07:53:05 EET
 
 === OMV engine daemon ===
   [PASS] OpenMediaVault not installed on this host — skipping OMV checks
@@ -7,12 +7,14 @@ OMV Health Check — OMV-HA — 2026-12-18 07:29:52 EET
   [PASS] no failed units
 
 === Journal errors (this boot) ===
-  [WARN] 5 error-level journal entries
-      Dec 13 19:02:12 OMV-HA sudo[23491]: tbaltzakis : unknown user omv ; PWD=/home/tbaltzakis ; USER=omv ;
+  [WARN] 7 error-level journal entries
       Dec 16 19:22:11 OMV-HA dovecot[790]: master: Error: Failed to read configuration: Failed to read config: Error in configuration file /etc/dovecot/dovecot.conf: sieve_redirect_envelope_from: Invalid address source 'owner' - doveconf execution fallback is disabled
       Dec 16 19:22:31 OMV-HA dovecot[790]: master: Error: Failed to read configuration: Failed to read config: Error in configuration file /etc/dovecot/dovecot.conf: sieve_redirect_envelope_from: Invalid address source '%u@%d' - doveconf execution fallback is disabled
       Dec 17 04:46:47 OMV-HA sshd-session[46052]: error: kex_exchange_identification: read: Connection reset by peer
       Dec 18 04:38:58 OMV-HA sshd-session[9787]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 18 08:10:08 OMV-HA sshd-session[41183]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 18 16:04:53 OMV-HA sshd-session[7133]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 18 17:46:57 OMV-HA sshd-session[14063]: error: kex_exchange_identification: read: Connection reset by peer
 
 === Kernel messages (errors and worse) ===
   [WARN] 5 kernel error message(s)
@@ -27,10 +29,10 @@ OMV Health Check — OMV-HA — 2026-12-18 07:29:52 EET
   [PASS] /boot/firmware is 14% full
 
 === Memory ===
-  [PASS] 41% memory available (397MB / 954MB)
+  [PASS] 41% memory available (400MB / 954MB)
 
 === Load average ===
-  [PASS] 5-min load 0.32 (4 cores)
+  [PASS] 5-min load 0.11 (4 cores)
 
 === Power ===
   [PASS] no undervoltage or throttling

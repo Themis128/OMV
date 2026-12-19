@@ -1,0 +1,54 @@
+OMV Health Check — OMV-HA — 2026-12-19 07:53:05 EET
+
+=== OMV engine daemon ===
+  [PASS] OpenMediaVault not installed on this host — skipping OMV checks
+
+=== Failed systemd units ===
+  [PASS] no failed units
+
+=== Journal errors (this boot) ===
+  [WARN] 7 error-level journal entries
+      Dec 16 19:22:11 OMV-HA dovecot[790]: master: Error: Failed to read configuration: Failed to read config: Error in configuration file /etc/dovecot/dovecot.conf: sieve_redirect_envelope_from: Invalid address source 'owner' - doveconf execution fallback is disabled
+      Dec 16 19:22:31 OMV-HA dovecot[790]: master: Error: Failed to read configuration: Failed to read config: Error in configuration file /etc/dovecot/dovecot.conf: sieve_redirect_envelope_from: Invalid address source '%u@%d' - doveconf execution fallback is disabled
+      Dec 17 04:46:47 OMV-HA sshd-session[46052]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 18 04:38:58 OMV-HA sshd-session[9787]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 18 08:10:08 OMV-HA sshd-session[41183]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 18 16:04:53 OMV-HA sshd-session[7133]: error: kex_exchange_identification: read: Connection reset by peer
+      Dec 18 17:46:57 OMV-HA sshd-session[14063]: error: kex_exchange_identification: read: Connection reset by peer
+
+=== Kernel messages (errors and worse) ===
+  [WARN] 5 kernel error message(s)
+      [   13.836031] vc_sm_cma_vchi_init: failed to open VCHI service (-22)
+      [   13.836051] [vc_sm_connected_init]: failed to initialize shared memory service
+      [   13.959854] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      [   13.961848] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+      [   13.966289] bcm2835_mmal_vchiq: Failed to open VCHI service connection (status=-22)
+
+=== Disk usage ===
+  [PASS] / is 58% full
+  [PASS] /boot/firmware is 14% full
+
+=== Memory ===
+  [PASS] 41% memory available (400MB / 954MB)
+
+=== Load average ===
+  [PASS] 5-min load 0.11 (4 cores)
+
+=== Power ===
+  [PASS] no undervoltage or throttling
+
+=== APT repositories ===
+  [PASS] apt update is clean
+  [PASS] all packages up to date
+
+=== Logrotate ===
+  [PASS] logrotate configuration is valid
+
+=== Time synchronisation ===
+  [PASS] system clock is NTP-synchronised
+
+=== SMART disk health ===
+  [WARN] smartctl not installed — skipping SMART checks
+
+=== Summary ===
+  11 passed, 3 warnings, 0 failures
